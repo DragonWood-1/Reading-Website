@@ -225,7 +225,11 @@
   }
 
   function allStories() {
-    return [...GameData.stories, ...(GameData.moreFairyTales || [])];
+    return [
+      ...GameData.stories,
+      ...(GameData.moreFairyTales || []),
+      ...(GameData.classicStories || [])
+    ];
   }
 
   function buildSelector() {

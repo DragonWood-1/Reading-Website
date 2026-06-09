@@ -414,6 +414,295 @@ window.GameData = {
         'Leave them alone, and they\'ll come home,',
         'Wagging their tails behind them.'
       ]
+    },
+    {
+      id: 'pat-a-cake',
+      title: 'Pat-a-Cake',
+      emoji: '🎂',
+      level: 'sprouts',
+      lines: [
+        'Pat-a-cake, pat-a-cake, baker\'s man,',
+        'Bake me a cake as fast as you can!',
+        'Pat it and prick it and mark it with "B",',
+        'And put it in the oven for Baby and me!'
+      ]
+    },
+    {
+      id: 'one-two-three',
+      title: 'One Two Three Four Five',
+      emoji: '🐟',
+      level: 'sprouts',
+      lines: [
+        'One, two, three, four, five,',
+        'Once I caught a fish alive!',
+        'Six, seven, eight, nine, ten,',
+        'Then I let it go again.',
+        'Why did you let it go?',
+        'Because it bit my finger so!'
+      ]
+    },
+    {
+      id: 'jack-horner',
+      title: 'Little Jack Horner',
+      emoji: '🥧',
+      level: 'seedlings',
+      lines: [
+        'Little Jack Horner sat in the corner,',
+        'Eating his Christmas pie.',
+        'He put in his thumb and pulled out a plum,',
+        'And said "What a good boy am I!"'
+      ]
+    },
+    {
+      id: 'georgie-porgie',
+      title: 'Georgie Porgie',
+      emoji: '💋',
+      level: 'seedlings',
+      lines: [
+        'Georgie Porgie, pudding and pie,',
+        'Kissed the girls and made them cry.',
+        'When the boys came out to play,',
+        'Georgie Porgie ran away!'
+      ]
+    },
+    {
+      id: 'star-light',
+      title: 'Star Light, Star Bright',
+      emoji: '🌟',
+      level: 'sprouts',
+      lines: [
+        'Star light, star bright,',
+        'The first star I see tonight.',
+        'Wish I may, wish I might,',
+        'Have this wish I wish tonight.'
+      ]
+    },
+    {
+      id: 'three-blind-mice',
+      title: 'Three Blind Mice',
+      emoji: '🐭',
+      level: 'seedlings',
+      lines: [
+        'Three blind mice, three blind mice,',
+        'See how they run! See how they run!',
+        'They all ran after the farmer\'s wife,',
+        'Who cut off their tails with a carving knife.',
+        'Did you ever see such a thing in your life,',
+        'As three blind mice?'
+      ]
+    },
+    {
+      id: 'to-market',
+      title: 'To Market, To Market',
+      emoji: '🐷',
+      level: 'seedlings',
+      lines: [
+        'To market, to market, to buy a fat pig,',
+        'Home again, home again, jiggety-jig!',
+        'To market, to market, to buy a fat hog,',
+        'Home again, home again, jiggety-jog!'
+      ]
+    },
+    {
+      id: 'wee-willie',
+      title: 'Wee Willie Winkie',
+      emoji: '🌙',
+      level: 'readers',
+      lines: [
+        'Wee Willie Winkie runs through the town,',
+        'Upstairs and downstairs in his nightgown.',
+        'Rapping at the window, crying through the lock,',
+        '"Are the children in their beds? It\'s past eight o\'clock!"'
+      ]
+    },
+    {
+      id: 'pussy-cat',
+      title: 'Pussy Cat, Pussy Cat',
+      emoji: '🐱',
+      level: 'seedlings',
+      lines: [
+        'Pussy cat, pussy cat, where have you been?',
+        '"I\'ve been to London to visit the Queen!"',
+        'Pussy cat, pussy cat, what did you there?',
+        '"I frightened a little mouse under her chair!"'
+      ]
+    },
+    {
+      id: 'incy-wincy',
+      title: 'Incy Wincy Spider',
+      emoji: '🕷️',
+      level: 'sprouts',
+      lines: [
+        'Incy wincy spider climbed up the water spout.',
+        'Down came the rain and washed poor Incy out.',
+        'Out came the sunshine and dried up all the rain,',
+        'So incy wincy spider climbed up the spout again!'
+      ]
+    },
+    {
+      id: 'five-little-ducks',
+      title: 'Five Little Ducks',
+      emoji: '🦆',
+      level: 'seedlings',
+      lines: [
+        'Five little ducks went swimming one day,',
+        'Over the hill and far away.',
+        'Mother duck said, "Quack quack quack quack!"',
+        'But only four little ducks came back.',
+        '... One little duck went swimming one day,',
+        'Over the hill and far away.',
+        'Mother duck said, "Quack quack quack quack!"',
+        'And all the five little ducks came back!'
+      ]
+    },
+    {
+      id: 'round-mulberry',
+      title: 'Here We Go Round the Mulberry Bush',
+      emoji: '🌳',
+      level: 'sprouts',
+      lines: [
+        'Here we go round the mulberry bush,',
+        'The mulberry bush, the mulberry bush.',
+        'Here we go round the mulberry bush,',
+        'On a cold and frosty morning!'
+      ]
+    },
+    {
+      id: 'ring-roses',
+      title: 'Ring Around the Rosie',
+      emoji: '🌹',
+      level: 'sprouts',
+      lines: [
+        'Ring around the rosie,',
+        'A pocket full of posies.',
+        'Ashes, ashes,',
+        'We all fall down!'
+      ]
+    }
+  ],
+
+  /* ===== MORE CLASSIC STORIES (Leveled Readers) ===== */
+  classicStories: [
+    {
+      id: 'red-riding-hood',
+      title: 'Little Red Riding Hood',
+      level: 'readers',
+      illustration: '🐺',
+      pages: [
+        { text: 'Once upon a time, a little girl always wore a red hood. Everyone called her Little Red Riding Hood. One day, her mother said, "Take this basket of food to your grandmother — but stay on the path!"', illustration: '👧🧺🌲' },
+        { text: '"I will, Mama!" said Little Red Riding Hood. She skipped into the forest. The trees were tall and the path wound deep into the woods.', illustration: '👧🌲🌳' },
+        { text: 'A sly wolf stepped out from behind a tree. "Where are you going, little girl?" he asked sweetly. "To my grandmother\'s house," she said without thinking.', illustration: '🐺👧😊' },
+        { text: 'The wolf ran ahead through a shortcut. He reached grandmother\'s house first, gobbled her up, and put on her clothes and cap, and lay in her bed.', illustration: '🐺🏠😈' },
+        { text: 'Little Red Riding Hood arrived and knocked. "Come in!" said the wolf in a squeaky voice. She stepped inside and looked at grandmother in bed.', illustration: '👧🚪🏠' },
+        { text: '"Grandmother, what big ears you have!" "All the better to hear you with!" "What big eyes you have!" "All the better to see you with!" "What big teeth you have!" "ALL THE BETTER TO EAT YOU WITH!"', illustration: '🐺😱👧' },
+        { text: 'Little Red Riding Hood screamed! A huntsman heard her and rushed in. He chased the wolf away. Grandmother stepped out safely from a closet. "Always stay on the path," said grandmother. "Yes, I will — forever!" promised Little Red Riding Hood.', illustration: '👨‍🌾🐺👧👵❤️' }
+      ],
+      questions: [
+        { q: 'What did Little Red Riding Hood\'s mother warn her?', choices: ['Run very fast','Stay on the path','Don\'t talk to grandmother','Eat all the food'], answer: 'Stay on the path' },
+        { q: 'Why did the wolf arrive at grandmother\'s house first?', choices: ['He could fly','He took a shortcut','He ran faster','He had a horse'], answer: 'He took a shortcut' },
+        { q: 'Who saved Little Red Riding Hood?', choices: ['Her mother','A fairy','A huntsman','Her father'], answer: 'A huntsman' },
+        { q: 'What lesson did this story teach?', choices: ['Wolves are dangerous','Grandmothers are kind','Always stay on the path and don\'t talk to strangers','Red hoods are magical'], answer: 'Always stay on the path and don\'t talk to strangers' }
+      ]
+    },
+    {
+      id: 'ugly-duckling',
+      title: 'The Ugly Duckling',
+      level: 'readers',
+      illustration: '🦢',
+      pages: [
+        { text: 'In a nest by the pond, a mother duck watched her eggs hatch. One by one, yellow ducklings popped out — but the last egg was much larger. When it hatched, out came a big, gray, clumsy bird.', illustration: '🐣🐥🦆' },
+        { text: '"What an ugly duckling!" said everyone. The other animals teased him. Even his brothers and sisters would not play with him. The gray duckling felt very sad and very alone.', illustration: '🐥😢🦆' },
+        { text: 'He ran away from the pond. He wandered through swamps and fields, hiding from hunters, fighting the cold. All winter long he was lonely.', illustration: '❄️🌾😔' },
+        { text: 'Spring came. The duckling, now much larger, saw some beautiful white birds gliding on the pond. He had never seen anything so graceful. "I will fly to them, even though they will surely reject me," he thought.', illustration: '🌸🦢✨' },
+        { text: 'He flew to the pond and bowed his head sadly — and saw his own reflection. He was no longer gray and clumsy! He had grown into a beautiful white swan!', illustration: '🦢💫🌊' },
+        { text: '"You are the most beautiful of all!" cried the other swans, and they welcomed him into their flock. Children ran to the pond to watch. "Look at the new swan — he is the most beautiful!"', illustration: '🦢🦢🦢👧👦😊' },
+        { text: 'The swan remembered how sad he had once been, and he never looked down on anyone. He had learned that everyone can blossom — if only they are given time.', illustration: '🦢❤️🌸✨' }
+      ],
+      questions: [
+        { q: 'Why was the ugly duckling different?', choices: ['He was smaller than the others','He was a large gray bird, not a yellow duckling','He couldn\'t swim','He had no feathers'], answer: 'He was a large gray bird, not a yellow duckling' },
+        { q: 'How did the duckling feel during the winter?', choices: ['Happy and warm','Excited','Lonely and sad','Busy and content'], answer: 'Lonely and sad' },
+        { q: 'What did the duckling discover about himself in spring?', choices: ['He was a goose','He had beautiful wings','He had grown into a swan','He could talk'], answer: 'He had grown into a swan' },
+        { q: 'What lesson does this story teach?', choices: ['Ducks are better than swans','Everyone can blossom if given time','Ponds are dangerous','Spring is the best season'], answer: 'Everyone can blossom if given time' }
+      ]
+    },
+    {
+      id: 'town-mouse',
+      title: 'The Town Mouse and the Country Mouse',
+      level: 'champions',
+      illustration: '🐭',
+      pages: [
+        { text: 'Country Mouse lived in a cozy hole beneath an old oak tree. He ate simple food — grain, seeds, and berries — and was perfectly happy. One day, his cousin Town Mouse came to visit.', illustration: '🐭🌳🍂' },
+        { text: '"This is all you eat?" laughed Town Mouse. "In the city, we feast on cheese, cake, and everything wonderful! Come with me — I\'ll show you how to really live!"', illustration: '🐭🧀🎂😮' },
+        { text: 'Country Mouse agreed. They traveled to the city, to a grand house with a magnificent dining table covered in food. "This is amazing!" gasped Country Mouse.', illustration: '🐭🏙️🍽️✨' },
+        { text: 'But just as they were eating, a great CAT leapt onto the table! They barely escaped. Then two DOGS rushed in barking. The mice dove into a crack in the wall, trembling.', illustration: '🐱😱🐭💨🐕' },
+        { text: '"Is it always like this?" whispered Country Mouse. "Oh yes," said Town Mouse, "but the food is so good! You get used to it."', illustration: '🐭😨🧀' },
+        { text: '"I do not think I could ever get used to it," said Country Mouse. "I am going home. I would rather have plain food in peace than a feast in fear!"', illustration: '🐭🌳❤️😊' },
+        { text: 'Country Mouse returned to his simple hole under the oak tree. He ate his grain and berries in perfect peace, and never wished for more than what he had.', illustration: '🐭🍂🌰😊' }
+      ],
+      questions: [
+        { q: 'Where did Country Mouse live?', choices: ['In a city mansion','In a hole under an oak tree','In a barn','In a field'], answer: 'In a hole under an oak tree' },
+        { q: 'Why did Town Mouse invite Country Mouse to the city?', choices: ['He was lonely','He wanted to show off the fine food','He needed help','He wanted to race'], answer: 'He wanted to show off the fine food' },
+        { q: 'What dangers did they face at the dining table?', choices: ['A flood','A fire','A cat and two dogs','A large spider'], answer: 'A cat and two dogs' },
+        { q: 'What did Country Mouse decide at the end?', choices: ['To stay in the city','To build a bigger home','To return to his simple peaceful life','To invite more mice to the city'], answer: 'To return to his simple peaceful life' },
+        { q: 'What is the moral of this story?', choices: ['Cities are dangerous','It is better to live simply in peace than richly in fear','Town mice are unkind','Country mice are boring'], answer: 'It is better to live simply in peace than richly in fear' }
+      ]
+    },
+    {
+      id: 'hop-flop-pop',
+      title: 'Hop, Flop, Pop!',
+      level: 'seedlings',
+      illustration: '🐸',
+      pages: [
+        { text: 'A frog sat on a log. "I can hop!" said the frog. Hop! Hop! Hop! The frog went hop, hop, hop — all the way to the top of the hill.', illustration: '🐸🪵⬆️' },
+        { text: 'A dog saw the frog. "I can hop too!" said the dog. Flop! The dog went FLOP! He did not hop. He just flopped with a plop on the grass.', illustration: '🐕😂💚' },
+        { text: '"Let me try!" said a mop. "Mops can\'t hop," said the frog. But the mop went pop! And out from the mop came a small yellow top.', illustration: '🧹🔔🟡' },
+        { text: '"The top can spin!" said the frog. "Spin, top, spin!" The top went round and round. Then it went — POP! — and landed right on the dog\'s nose.', illustration: '🟡😵🐕' },
+        { text: '"Hop!" said the frog. "Flop!" said the dog. "Pop!" said the top. And they all laughed until the sun went down and the stars came out to hop and flop and pop in the night sky!', illustration: '🐸🐕🌟💫😄' }
+      ],
+      questions: [
+        { q: 'What could the frog do?', choices: ['Flop','Pop','Hop','Spin'], answer: 'Hop' },
+        { q: 'What happened when the dog tried to hop?', choices: ['He hopped very high','He flopped on the grass','He ran away','He fell in the water'], answer: 'He flopped on the grass' },
+        { q: 'What came out of the mop?', choices: ['A frog','A dog','A small yellow top','A coin'], answer: 'A small yellow top' },
+        { q: 'Where did the top land?', choices: ['In the water','On the frog\'s head','On the dog\'s nose','Under the mop'], answer: 'On the dog\'s nose' }
+      ]
+    },
+    {
+      id: 'bug-on-rug',
+      title: 'The Bug on the Rug',
+      level: 'seedlings',
+      illustration: '🐛',
+      pages: [
+        { text: 'There is a bug on a rug. The bug is snug on the rug. "I like this rug," said the bug. "It is warm and snug."', illustration: '🐛🟥😊' },
+        { text: 'A pug saw the bug on the rug. "What is that bug doing on my rug?" said the pug. The pug tugged at the rug. The bug held on tight!', illustration: '🐶🐛🟥💪' },
+        { text: '"This rug is BIG!" said the bug. "There is room for a bug AND a pug! Come, sit! Be snug with me on this rug!"', illustration: '🐛🐶🟥😄' },
+        { text: 'The pug sat on the rug with the bug. Then a jug fell off a shelf — THUG! It rolled onto the rug too. Now there was a bug, a pug, AND a jug on the rug!', illustration: '🐛🐶🫙🟥' },
+        { text: '"This rug," said the bug, "is a very good rug." "It is snug," agreed the pug. "It IS a good rug," said the jug. (Jugs do not usually talk — but this one did!)', illustration: '🐛🐶🫙😄✨' }
+      ],
+      questions: [
+        { q: 'Who was on the rug first?', choices: ['The pug','The jug','The bug','Nobody'], answer: 'The bug' },
+        { q: 'What did the pug do when it saw the bug?', choices: ['It ran away','It tugged at the rug','It sat down nicely','It ate the bug'], answer: 'It tugged at the rug' },
+        { q: 'What fell off the shelf?', choices: ['A mug','A jug','A plug','A tug'], answer: 'A jug' },
+        { q: 'What rhyming pattern does this story use?', choices: ['-ig words','-ug words','-an words','-at words'], answer: '-ug words' }
+      ]
+    },
+    {
+      id: 'green-frog-log',
+      title: 'Green Frog on a Log',
+      level: 'seedlings',
+      illustration: '🐸',
+      pages: [
+        { text: 'There was a green frog on a log by a bog. The frog sat in the fog by the bog on the log. "This is my log," said the frog. "In the fog, by the bog, this is my log."', illustration: '🐸🪵🌫️' },
+        { text: 'A dog came jogging through the fog. "Can I sit on your log?" asked the dog. "It is a big log," said the frog. "Yes, you may sit on my log."', illustration: '🐶🐸🪵' },
+        { text: 'Then a hog came through the bog. Slop, slop, slop! "Can I sit on your log?" said the hog. "It is a VERY big log," said the frog. "Yes, you may sit too."', illustration: '🐷🐸🐶🪵' },
+        { text: 'Then a cog — a big metal cog from an old machine — rolled out of the fog and bonked into the log! The frog, the dog, and the hog all went plop into the bog!', illustration: '⚙️💥🐸🐶🐷💦' },
+        { text: 'SPLASH! The frog, the dog, and the hog were all in the bog. "Well," said the frog, "I suppose this is better than sitting on a log in the fog by the bog."', illustration: '🐸🐶🐷💦😆' }
+      ],
+      questions: [
+        { q: 'Where was the frog sitting?', choices: ['In the water','On a log by a bog','In a tree','On a rock'], answer: 'On a log by a bog' },
+        { q: 'Who asked to sit on the log second?', choices: ['The dog','The frog','The hog','The cog'], answer: 'The hog' },
+        { q: 'What knocked them all into the bog?', choices: ['The wind','A wave','A big metal cog','The dog jumped'], answer: 'A big metal cog' },
+        { q: 'What rhyming family does this story use a LOT?', choices: ['-at','-og','-in','-un'], answer: '-og' }
+      ]
     }
   ],
 
