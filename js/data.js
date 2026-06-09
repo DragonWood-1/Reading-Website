@@ -226,5 +226,378 @@ window.GameData = {
         { q:'What word best describes Ember?', choices:['Dangerous','Wise and kind','Selfish','Shy'], answer:'Wise and kind' }
       ]
     }
+  ],
+
+  /* ===== NURSERY RHYMES ===== */
+  nurseryRhymes: [
+    {
+      id: 'jack-jill',
+      title: 'Jack and Jill',
+      emoji: '🏔️',
+      level: 'sprouts',
+      lines: [
+        'Jack and Jill went up the hill',
+        'To fetch a pail of water.',
+        'Jack fell down and broke his crown,',
+        'And Jill came tumbling after.'
+      ]
+    },
+    {
+      id: 'little-boy-blue',
+      title: 'Little Boy Blue',
+      emoji: '🎺',
+      level: 'sprouts',
+      lines: [
+        'Little Boy Blue, come blow your horn,',
+        'The sheep\'s in the meadow, the cow\'s in the corn.',
+        'Where is the boy who looks after the sheep?',
+        'He\'s under a haystack, fast asleep!'
+      ]
+    },
+    {
+      id: 'humpty-dumpty',
+      title: 'Humpty Dumpty',
+      emoji: '🥚',
+      level: 'sprouts',
+      lines: [
+        'Humpty Dumpty sat on a wall,',
+        'Humpty Dumpty had a great fall.',
+        'All the king\'s horses and all the king\'s men,',
+        'Couldn\'t put Humpty together again.'
+      ]
+    },
+    {
+      id: 'baa-baa',
+      title: 'Baa Baa Black Sheep',
+      emoji: '🐑',
+      level: 'sprouts',
+      lines: [
+        'Baa, baa, black sheep, have you any wool?',
+        'Yes sir, yes sir, three bags full!',
+        'One for my master, one for my dame,',
+        'And one for the little boy who lives down the lane.'
+      ]
+    },
+    {
+      id: 'twinkle',
+      title: 'Twinkle Twinkle Little Star',
+      emoji: '⭐',
+      level: 'sprouts',
+      lines: [
+        'Twinkle, twinkle, little star,',
+        'How I wonder what you are!',
+        'Up above the world so high,',
+        'Like a diamond in the sky.'
+      ]
+    },
+    {
+      id: 'mary-lamb',
+      title: 'Mary Had a Little Lamb',
+      emoji: '🐏',
+      level: 'seedlings',
+      lines: [
+        'Mary had a little lamb,',
+        'Its fleece was white as snow.',
+        'And everywhere that Mary went,',
+        'The lamb was sure to go.'
+      ]
+    },
+    {
+      id: 'miss-muffet',
+      title: 'Little Miss Muffet',
+      emoji: '🕷️',
+      level: 'seedlings',
+      lines: [
+        'Little Miss Muffet sat on a tuffet,',
+        'Eating her curds and whey.',
+        'Along came a spider who sat down beside her,',
+        'And frightened Miss Muffet away!'
+      ]
+    },
+    {
+      id: 'itsy-bitsy',
+      title: 'The Itsy Bitsy Spider',
+      emoji: '🕸️',
+      level: 'seedlings',
+      lines: [
+        'The itsy bitsy spider climbed up the water spout.',
+        'Down came the rain and washed the spider out.',
+        'Out came the sun and dried up all the rain,',
+        'And the itsy bitsy spider climbed up the spout again.'
+      ]
+    },
+    {
+      id: 'row-row',
+      title: 'Row Row Row Your Boat',
+      emoji: '🚣',
+      level: 'seedlings',
+      lines: [
+        'Row, row, row your boat,',
+        'Gently down the stream.',
+        'Merrily, merrily, merrily, merrily,',
+        'Life is but a dream.'
+      ]
+    },
+    {
+      id: 'old-macdonald',
+      title: 'Old MacDonald Had a Farm',
+      emoji: '🚜',
+      level: 'seedlings',
+      lines: [
+        'Old MacDonald had a farm, E-I-E-I-O!',
+        'And on his farm he had a cow, E-I-E-I-O!',
+        'With a moo moo here and a moo moo there,',
+        'Here a moo, there a moo, everywhere a moo moo!',
+        'Old MacDonald had a farm, E-I-E-I-O!'
+      ]
+    },
+    {
+      id: 'london-bridge',
+      title: 'London Bridge',
+      emoji: '🌉',
+      level: 'readers',
+      lines: [
+        'London Bridge is falling down,',
+        'Falling down, falling down.',
+        'London Bridge is falling down,',
+        'My fair lady!'
+      ]
+    },
+    {
+      id: 'hickory-dickory',
+      title: 'Hickory Dickory Dock',
+      emoji: '🕐',
+      level: 'readers',
+      lines: [
+        'Hickory, dickory, dock,',
+        'The mouse ran up the clock.',
+        'The clock struck one,',
+        'The mouse ran down,',
+        'Hickory, dickory, dock!'
+      ]
+    },
+    {
+      id: 'simple-simon',
+      title: 'Simple Simon',
+      emoji: '🥧',
+      level: 'readers',
+      lines: [
+        'Simple Simon met a pieman going to the fair.',
+        'Said Simple Simon to the pieman,',
+        '"Let me taste your ware!"',
+        'Said the pieman to Simple Simon,',
+        '"Show me first your penny."',
+        'Said Simple Simon to the pieman,',
+        '"Indeed, I have not any!"'
+      ]
+    },
+    {
+      id: 'hey-diddle',
+      title: 'Hey Diddle Diddle',
+      emoji: '🐄',
+      level: 'seedlings',
+      lines: [
+        'Hey diddle diddle, the cat and the fiddle,',
+        'The cow jumped over the moon.',
+        'The little dog laughed to see such sport,',
+        'And the dish ran away with the spoon!'
+      ]
+    },
+    {
+      id: 'little-bo-peep',
+      title: 'Little Bo Peep',
+      emoji: '🐑',
+      level: 'readers',
+      lines: [
+        'Little Bo Peep has lost her sheep,',
+        'And doesn\'t know where to find them.',
+        'Leave them alone, and they\'ll come home,',
+        'Wagging their tails behind them.'
+      ]
+    }
+  ],
+
+  /* ===== MORE STORIES (Fairy Tales + Leveled Readers) ===== */
+  moreFairyTales: [
+    {
+      id: 'goldilocks',
+      title: 'Goldilocks and the Three Bears',
+      level: 'seedlings',
+      illustration: '🐻',
+      pages: [
+        { text: 'Once upon a time, three bears lived in the woods. Papa Bear, Mama Bear, and Baby Bear all had bowls of porridge.', illustration: '🐻🐻🐻🥣' },
+        { text: 'The porridge was too hot! So the bears went for a walk in the woods while it cooled down.', illustration: '🌲🐻🚶' },
+        { text: 'A little girl named Goldilocks skipped through the woods. She saw the bears\' house and knocked on the door. No one answered, so she went inside!', illustration: '👧🏠🚪' },
+        { text: 'Goldilocks tried the first bowl. "Too hot!" She tried the second bowl. "Too cold!" She tried the third bowl. "Just right!" And she ate it all up.', illustration: '👧🥣😋' },
+        { text: 'She tried the big chair. Too hard! She tried the middle chair. Too soft! She tried the little chair. Just right! But it broke!', illustration: '👧🪑💥' },
+        { text: 'Goldilocks felt tired. She tried the big bed. Too hard! She tried the middle bed. Too soft! She tried the little bed. Just right! She fell fast asleep.', illustration: '👧🛏️😴' },
+        { text: 'The three bears came home. "Someone\'s been eating my porridge!" roared Papa Bear. "Someone\'s been sitting in my chair!" cried Baby Bear. "And someone is sleeping in my bed — RIGHT NOW!"', illustration: '🐻😱🛏️' },
+        { text: 'Goldilocks woke up and saw three bears! She jumped up, ran out the door, and ran all the way home — and never went into anyone\'s house without asking again.', illustration: '👧🏃💨🏠' }
+      ],
+      questions: [
+        { q:'Why did the bears go for a walk?', choices:['They were bored','Their porridge was too hot','They heard a noise','They wanted exercise'], answer:'Their porridge was too hot' },
+        { q:'Which porridge did Goldilocks eat?', choices:['Papa Bear\'s','Mama Bear\'s','Baby Bear\'s','All three'], answer:'Baby Bear\'s' },
+        { q:'What happened to the little chair?', choices:['She fixed it','She moved it','It broke','It was perfect'], answer:'It broke' },
+        { q:'What did Goldilocks learn at the end?', choices:['Bears are friendly','Never go into someone\'s house without asking','Porridge is delicious','Bears love visitors'], answer:'Never go into someone\'s house without asking' }
+      ]
+    },
+    {
+      id: 'three-pigs',
+      title: 'The Three Little Pigs',
+      level: 'readers',
+      illustration: '🐷',
+      pages: [
+        { text: 'Once there were three little pigs who left home to build their own houses. Their mother told them, "Work hard and watch out for the Big Bad Wolf!"', illustration: '🐷🐷🐷🏠' },
+        { text: 'The first little pig was lazy. He built a house of straw — quick and easy! But when the wolf came, he huffed and puffed and blew the straw house down!', illustration: '🐺💨🌾🏚️' },
+        { text: 'The first pig ran to his brother\'s house made of sticks. But the wolf huffed and puffed and blew that one down too! Both pigs ran to their brother\'s brick house.', illustration: '🐺💨🪵🏠💨' },
+        { text: 'The third pig had worked very hard building a strong house of bricks. The wolf huffed and puffed and puffed and huffed — but he could NOT blow it down!', illustration: '🐺😤🧱🏠💪' },
+        { text: 'The wolf tried to sneak in through the chimney. But the three pigs put a pot of hot water under it. When the wolf slid down — SPLASH! He ran away and never came back!', illustration: '🐺🪣🔥🏃💨' },
+        { text: 'The three little pigs were safe at last. They danced and sang. And they all lived happily in the strong brick house — ever after!', illustration: '🐷🐷🐷🎉🏠' }
+      ],
+      questions: [
+        { q:'What did the first pig build his house from?', choices:['Bricks','Wood','Straw','Mud'], answer:'Straw' },
+        { q:'Which house could the wolf NOT blow down?', choices:['Straw house','Stick house','Brick house','Mud house'], answer:'Brick house' },
+        { q:'How did the pigs stop the wolf at the end?', choices:['They called the police','They put hot water under the chimney','They ran away','They tricked him outside'], answer:'They put hot water under the chimney' },
+        { q:'What is the lesson of this story?', choices:['Wolves are scary','Hard work and planning pay off','Pigs are clever','Houses are important'], answer:'Hard work and planning pay off' }
+      ]
+    },
+    {
+      id: 'gingerbread-man',
+      title: 'The Gingerbread Man',
+      level: 'seedlings',
+      illustration: '🍪',
+      pages: [
+        { text: 'An old woman baked a gingerbread man. When she opened the oven, he jumped out and ran away!', illustration: '👵🍪💨' },
+        { text: '"Run, run, as fast as you can! You can\'t catch me, I\'m the Gingerbread Man!" he shouted.', illustration: '🍪🏃💨' },
+        { text: 'The old woman ran after him. The old man ran after him. A cow ran after him. A horse ran after him. But no one could catch the Gingerbread Man!', illustration: '👵👴🐄🐴🏃' },
+        { text: 'Soon the Gingerbread Man came to a river. A sly fox sat by the bank. "Jump on my tail," said the fox, "and I\'ll carry you across!"', illustration: '🍪🦊🌊' },
+        { text: 'The Gingerbread Man jumped on the fox\'s tail. "Move to my back," said the fox. Then, "Move to my nose!" SNAP! The fox ate the Gingerbread Man.', illustration: '🦊😋🍪' },
+        { text: 'And that was the end of the Gingerbread Man! Always be careful when a sly stranger offers to help!', illustration: '⚠️🦊🍪' }
+      ],
+      questions: [
+        { q:'Who baked the gingerbread man?', choices:['An old man','An old woman','A little girl','A farmer'], answer:'An old woman' },
+        { q:'What did the Gingerbread Man keep saying?', choices:['Help me!','You can\'t catch me, I\'m the Gingerbread Man!','I\'m hungry!','I want to go home!'], answer:'You can\'t catch me, I\'m the Gingerbread Man!' },
+        { q:'What stopped the Gingerbread Man?', choices:['A wall','A river','A mountain','A forest'], answer:'A river' },
+        { q:'Who tricked the Gingerbread Man?', choices:['The cow','The horse','The fox','The old woman'], answer:'The fox' }
+      ]
+    },
+    {
+      id: 'tortoise-hare',
+      title: 'The Tortoise and the Hare',
+      level: 'readers',
+      illustration: '🐢',
+      pages: [
+        { text: 'A hare and a tortoise lived in the same forest. The hare was very fast and always bragged about it. "No one is faster than me!" he boasted.', illustration: '🐇😤🐢' },
+        { text: '"I challenge you to a race!" said the tortoise calmly. All the animals laughed — but the tortoise meant it. The race was set for Saturday.', illustration: '🐢🐇🏁' },
+        { text: 'On race day, ZOOM! The hare shot off at lightning speed. The tortoise walked slowly — one plodding step at a time.', illustration: '🐇💨🐢🐾' },
+        { text: 'The hare ran so far ahead that he decided to nap under a shady tree. "I have plenty of time," he yawned. "That slow tortoise will never catch up!"', illustration: '🐇😴🌳' },
+        { text: 'The tortoise kept walking. Slowly, steadily, he passed the sleeping hare. Step by step, he kept going — never stopping, never giving up.', illustration: '🐢🚶💪' },
+        { text: 'The hare woke up and sprinted to the finish — but the tortoise was already crossing the line! The crowd cheered wildly!', illustration: '🐢🏅🎉🐇😱' },
+        { text: '"Slow and steady wins the race," smiled the tortoise. The hare learned an important lesson that day: never give up, and never underestimate others!', illustration: '🐢🏆🤝🐇' }
+      ],
+      questions: [
+        { q:'Why did the hare stop during the race?', choices:['He was tired','He wanted to eat','He took a nap','He lost the path'], answer:'He took a nap' },
+        { q:'How did the tortoise win?', choices:['He ran very fast','He cheated','He kept going slowly and steadily','He took a shortcut'], answer:'He kept going slowly and steadily' },
+        { q:'What lesson does this story teach?', choices:['Fast is always best','Being funny wins','Slow and steady wins the race','Hares are lazy'], answer:'Slow and steady wins the race' },
+        { q:'What was the hare\'s mistake?', choices:['He started too fast','He was overconfident and stopped','He chose the wrong path','He forgot to train'], answer:'He was overconfident and stopped' }
+      ]
+    },
+    {
+      id: 'fox-in-box',
+      title: 'The Fox in the Box',
+      level: 'seedlings',
+      illustration: '🦊',
+      pages: [
+        { text: 'A fox found a big red box. "What is in this box?" said the fox. "Is there a hat? Is there a cat? Let me see what\'s in that!"', illustration: '🦊📦🤔' },
+        { text: 'The fox lifted the lid. Pop! Out jumped a frog! "A frog in the box!" said the fox. "This frog is on a log, in a fog, with a dog!"', illustration: '🦊📦🐸' },
+        { text: 'The frog hopped to a log. The dog ran in the fog. The fox sat on the box. "Oh my!" said the fox. "What a lot is in this spot!"', illustration: '🐸🪵🐕🌫️🦊📦' },
+        { text: '"I can hop," said the frog. "I can jog," said the dog. "I can knock-knock-knock," said the fox — and rapped on the box with his socks!', illustration: '🐸🐕🦊🧦📦' },
+        { text: '"Let\'s all play!" cried the frog. "Hip hip hooray!" barked the dog. And the fox put on a hat and said, "I like that — I like this! I like ALL of this!"', illustration: '🐸🐕🦊🎩🎉' }
+      ],
+      questions: [
+        { q:'What did the fox find?', choices:['A hat','A cat','A big red box','A frog'], answer:'A big red box' },
+        { q:'What jumped out of the box?', choices:['A cat','A frog','A dog','A fox'], answer:'A frog' },
+        { q:'What did the fox knock on the box with?', choices:['His paws','His tail','His socks','A stick'], answer:'His socks' },
+        { q:'How did the story end?', choices:['The fox ran away','Everyone played together happily','The frog went home','The dog ate the box'], answer:'Everyone played together happily' }
+      ]
+    }
+  ],
+
+  /* ===== RHYME FINDER QUESTIONS ===== */
+  rhymeFinder: [
+    { word:'cat',  choices:['bat','bus','cup','dog'],  answer:'bat',  hint:'🐱' },
+    { word:'hat',  choices:['hop','mat','mud','run'],  answer:'mat',  hint:'🎩' },
+    { word:'dog',  choices:['box','log','man','sun'],  answer:'log',  hint:'🐶' },
+    { word:'sun',  choices:['bat','cap','fun','top'],  answer:'fun',  hint:'☀️' },
+    { word:'big',  choices:['dig','dug','fog','hug'],  answer:'dig',  hint:'🔵' },
+    { word:'run',  choices:['bat','bin','bun','tip'],  answer:'bun',  hint:'🏃' },
+    { word:'fish', choices:['dish','frog','mop','tip'],answer:'dish', hint:'🐟' },
+    { word:'star', choices:['bar','box','dog','fun'],  answer:'bar',  hint:'⭐' },
+    { word:'jump', choices:['bump','cap','dig','hop'],  answer:'bump', hint:'🦘' },
+    { word:'cake', choices:['cup','fox','lake','sit'],  answer:'lake', hint:'🎂' },
+    { word:'blue', choices:['clue','dog','hat','map'],  answer:'clue', hint:'💙' },
+    { word:'rain', choices:['bat','gain','log','mop'],  answer:'gain', hint:'🌧️' },
+    { word:'tree', choices:['bee','cup','dog','hop'],   answer:'bee',  hint:'🌳' },
+    { word:'sleep',choices:['bat','deep','fox','map'],  answer:'deep', hint:'😴' },
+    { word:'moon', choices:['cup','dog','log','soon'],  answer:'soon', hint:'🌙' },
+    { word:'fox',  choices:['box','cat','dog','hen'],   answer:'box',  hint:'🦊' },
+    { word:'hop',  choices:['bat','cup','mop','top'],   answer:'mop',  hint:'🐇' },
+    { word:'hen',  choices:['den','dog','fox','map'],   answer:'den',  hint:'🐔' },
+    { word:'pig',  choices:['big','cup','dog','hop'],   answer:'big',  hint:'🐷' },
+    { word:'frog', choices:['bog','cup','dog','log'],   answer:'log',  hint:'🐸' }
+  ],
+
+  /* ===== MISSING LETTER ===== */
+  missingLetter: [
+    { word:'cat',  blank:'c_t', missing:'a', choices:['a','e','i','o'], emoji:'🐱', vowel:true },
+    { word:'dog',  blank:'d_g', missing:'o', choices:['a','e','o','u'], emoji:'🐶', vowel:true },
+    { word:'hat',  blank:'h_t', missing:'a', choices:['a','e','i','u'], emoji:'🎩', vowel:true },
+    { word:'sun',  blank:'s_n', missing:'u', choices:['a','e','i','u'], emoji:'☀️', vowel:true },
+    { word:'pig',  blank:'p_g', missing:'i', choices:['a','e','i','o'], emoji:'🐷', vowel:true },
+    { word:'bed',  blank:'b_d', missing:'e', choices:['a','e','i','u'], emoji:'🛏️', vowel:true },
+    { word:'bug',  blank:'b_g', missing:'u', choices:['a','e','o','u'], emoji:'🐛', vowel:true },
+    { word:'hop',  blank:'h_p', missing:'o', choices:['a','e','i','o'], emoji:'🐇', vowel:true },
+    { word:'bat',  blank:'_at', missing:'b', choices:['b','c','f','h'], emoji:'🦇', vowel:false },
+    { word:'fish', blank:'_ish',missing:'f', choices:['d','f','s','w'], emoji:'🐟', vowel:false },
+    { word:'run',  blank:'_un', missing:'r', choices:['b','f','g','r'], emoji:'🏃', vowel:false },
+    { word:'map',  blank:'_ap', missing:'m', choices:['c','l','m','t'], emoji:'🗺️', vowel:false },
+    { word:'hen',  blank:'h_n', missing:'e', choices:['a','e','i','u'], emoji:'🐔', vowel:true },
+    { word:'lip',  blank:'l_p', missing:'i', choices:['a','e','i','o'], emoji:'💋', vowel:true },
+    { word:'cup',  blank:'c_p', missing:'u', choices:['a','i','o','u'], emoji:'🥤', vowel:true },
+    { word:'fan',  blank:'f_n', missing:'a', choices:['a','e','i','o'], emoji:'🌀', vowel:true },
+    { word:'web',  blank:'_eb', missing:'w', choices:['b','f','r','w'], emoji:'🕸️', vowel:false },
+    { word:'jet',  blank:'j_t', missing:'e', choices:['a','e','i','u'], emoji:'✈️', vowel:true },
+    { word:'log',  blank:'l_g', missing:'o', choices:['a','e','o','u'], emoji:'🪵', vowel:true },
+    { word:'vet',  blank:'v_t', missing:'e', choices:['a','e','i','u'], emoji:'👩‍⚕️', vowel:true }
+  ],
+
+  /* ===== MEMORY MATCH PAIRS ===== */
+  memoryPairs: [
+    { word:'cat',  emoji:'🐱' }, { word:'dog',  emoji:'🐶' },
+    { word:'hat',  emoji:'🎩' }, { word:'sun',  emoji:'☀️' },
+    { word:'cup',  emoji:'🥤' }, { word:'bug',  emoji:'🐛' },
+    { word:'hen',  emoji:'🐔' }, { word:'pig',  emoji:'🐷' },
+    { word:'fan',  emoji:'🌀' }, { word:'jet',  emoji:'✈️' },
+    { word:'mop',  emoji:'🧹' }, { word:'web',  emoji:'🕸️' },
+    { word:'bee',  emoji:'🐝' }, { word:'fox',  emoji:'🦊' },
+    { word:'owl',  emoji:'🦉' }, { word:'cow',  emoji:'🐄' },
+    { word:'frog', emoji:'🐸' }, { word:'duck', emoji:'🦆' },
+    { word:'fish', emoji:'🐟' }, { word:'bird', emoji:'🐦' }
+  ],
+
+  /* ===== SENTENCE BUILDER ===== */
+  sentences: [
+    { words:['The','cat','sat','on','the','mat','.'], answer:'The cat sat on the mat.', emoji:'🐱🪑', level:'seedlings' },
+    { words:['I','can','run','very','fast','.'],       answer:'I can run very fast.',       emoji:'🏃💨', level:'seedlings' },
+    { words:['The','dog','has','a','big','bone','.'],  answer:'The dog has a big bone.',   emoji:'🐶🦴', level:'seedlings' },
+    { words:['She','went','to','the','park','.'],      answer:'She went to the park.',      emoji:'👧🌳', level:'seedlings' },
+    { words:['The','sun','is','hot','and','bright','.'],answer:'The sun is hot and bright.',emoji:'☀️🌟',level:'seedlings' },
+    { words:['He','has','a','red','hat','.'],           answer:'He has a red hat.',          emoji:'👦🎩', level:'sprouts' },
+    { words:['The','frog','can','jump','high','.'],     answer:'The frog can jump high.',    emoji:'🐸⬆️', level:'seedlings' },
+    { words:['We','like','to','play','in','the','rain','.'],answer:'We like to play in the rain.',emoji:'🌧️🤸',level:'readers'},
+    { words:['The','big','brown','bear','sleeps','all','winter','.'],answer:'The big brown bear sleeps all winter.',emoji:'🐻❄️',level:'readers'},
+    { words:['Stars','shine','brightly','in','the','dark','sky','.'],answer:'Stars shine brightly in the dark sky.',emoji:'⭐🌙',level:'readers'},
+    { words:['She','read','a','wonderful','story','before','bed','.'],answer:'She read a wonderful story before bed.',emoji:'📖😴',level:'champions'},
+    { words:['The','dragon','soared','through','the','misty','clouds','.'],answer:'The dragon soared through the misty clouds.',emoji:'🐉☁️',level:'champions'}
   ]
 };

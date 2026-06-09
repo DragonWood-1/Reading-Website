@@ -224,15 +224,20 @@
     buildSelector();
   }
 
+  function allStories() {
+    return [...GameData.stories, ...(GameData.moreFairyTales || [])];
+  }
+
   function buildSelector() {
     const sel = document.getElementById('storySelector');
     sel.innerHTML = '';
     const levelColors = {
+      sprouts:    { bg: '#D5F5E3', color: '#1E8449', tag: '🌱 Sprouts' },
       seedlings:  { bg: '#E9F4FF', color: '#1F618D', tag: '🌿 Seedlings' },
       readers:    { bg: '#F5E9FF', color: '#6C3483', tag: '📖 Readers' },
       champions:  { bg: '#FFF3E9', color: '#CA6F1E', tag: '🏆 Champions' }
     };
-    GameData.stories.forEach((story, i) => {
+    allStories().forEach((story, i) => {
       const lc = levelColors[story.level] || levelColors.readers;
       const card = document.createElement('div');
       card.className = 'story-select-card';
@@ -242,9 +247,25 @@
         <p style="font-size:0.85rem;color:var(--text-light)">${story.pages.length} pages · ${story.questions.length} questions</p>
         <span class="story-level-tag" style="background:${lc.bg};color:${lc.color}">${lc.tag}</span>
       `;
-      card.addEventListener('click', () => loadStory(i, card));
+      card.addEventListener('click', () => loadStoryFromAll(i, card));
       sel.appendChild(card);
     });
+  }
+
+  function loadStoryFromAll(idx, card) {
+    currentStory = allStories()[idx];
+    stopReading();
+    document.querySelectorAll('.story-select-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    currentPage = 0;
+    compAnswers = {};
+    document.getElementById('storyTitle').textContent = currentStory.title;
+    document.getElementById('compArea').classList.add('hidden');
+    document.getElementById('compResult').classList.add('hidden');
+    document.getElementById('pageNav').style.display = 'flex';
+    buildPageDots();
+    showPage();
+    Progress.addExplored(GAME_ID, currentStory.id);
   }
 
   function loadStory(idx, card) {

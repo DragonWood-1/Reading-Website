@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rhyme Finder | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .rhyme-target-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .target-hint { font-size: 4rem; margin-bottom: 12px; }
+    .target-word {
+      font-size: 3.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #43E97B, #38F9D7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      line-height: 1.1;
+    }
+    .prompt-text { color: var(--text-light); font-size: 1rem; margin-top: 10px; }
+    .rhyme-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .rhyme-choice {
+      padding: 22px 16px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: white;
+      font-size: 1.6rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .rhyme-choice:hover { border-color: #43E97B; background: #F0FFF8; transform: scale(1.04); }
+    .rhyme-choice .rc-word { font-size: 1.4rem; }
+    .rhyme-choice .rc-rhymes-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: var(--bg);
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .rhyme-choice.correct-ans { background: #D5F5E3; border-color: #27AE60; color: #1E8449; animation: bounce 0.6s; }
+    .rhyme-choice.wrong-ans   { background: #FADBD8; border-color: #E74C3C; color: #C0392B; animation: shake 0.4s; }
+    .rhyme-hint-box {
+      background: #F0FFF8;
+      border: 2px solid #43E97B;
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #1A7040;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .round-track {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .rt-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+    .rt-dot.cur { background: #43E97B; transform: scale(1.3); }
+    .rt-dot.hit { background: #27AE60; }
+    .rt-dot.mis { background: #E74C3C; }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>🎯 Rhyme Finder</h2>
+    <p>Which word rhymes? Ear training for word families!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">Score: <span id="score">0</span>/10</span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="round-track" id="roundTrack"></div>
+
+  <div id="gameArea">
+
+    <div class="rhyme-target-card" id="targetCard">
+      <div class="target-hint" id="targetHint">🎯</div>
+      <div class="target-word" id="targetWord" onclick="speakTarget()">cat</div>
+      <div class="prompt-text">Find the word that <strong>RHYMES</strong> with this!</div>
+      <button class="btn" style="background:#F0FFF8;color:#1A7040;margin-top:14px;font-size:0.9rem" onclick="speakTarget()">🔊 Hear it again</button>
+    </div>
+
+    <div id="hintArea"></div>
+    <div class="rhyme-choices" id="choicesGrid"></div>
+    <div class="feedback" id="feedback"></div>
+
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <div class="result-screen">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Rhyme Finder!</h2>
+      <div class="result-score"><span id="finalScore">0</span>/10</div>
+      <div class="stars mt-8" id="resultStars"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startGame()">🔄 Play Again</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'rhyme-finder';
+  let questions = [], qIdx = 0, score = 0, answered = false;
+
+  function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+
+  function startGame() {
+    questions = shuffle(GameData.rhymeFinder).slice(0, 10);
+    qIdx = 0; score = 0; answered = false;
+    document.getElementById('score').textContent = 0;
+    document.getElementById('gameArea').classList.remove('hidden');
+    document.getElementById('resultArea').classList.add('hidden');
+    buildTrack();
+    showQ();
+  }
+
+  function buildTrack() {
+    const t = document.getElementById('roundTrack');
+    t.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+      const d = document.createElement('div');
+      d.className = 'rt-dot' + (i === 0 ? ' cur' : '');
+      d.id = 'rtd' + i;
+      t.appendChild(d);
+    }
+  }
+
+  function updateTrack(idx, correct) {
+    const d = document.getElementById('rtd' + idx);
+    if (d) { d.classList.remove('cur'); d.classList.add(correct ? 'hit' : 'mis'); }
+    const next = document.getElementById('rtd' + (idx + 1));
+    if (next) next.classList.add('cur');
+  }
+
+  function showQ() {
+    answered = false;
+    document.getElementById('hintArea').innerHTML = '';
+    document.getElementById('feedback').className = 'feedback';
+    const q = questions[qIdx];
+    document.getElementById('targetHint').textContent = q.hint;
+    document.getElementById('targetWord').textContent = q.word;
+
+    const grid = document.getElementById('choicesGrid');
+    grid.innerHTML = '';
+    shuffle(q.choices).forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'rhyme-choice';
+      btn.innerHTML = `<span class="rc-word">${c}</span>`;
+      btn.addEventListener('click', () => checkAnswer(c, q));
+      grid.appendChild(btn);
+    });
+
+    setTimeout(() => Speech.speak(`Which word rhymes with ${q.word}?`, { rate: 0.82 }), 300);
+  }
+
+  function speakTarget() { Speech.speakWord(questions[qIdx].word); }
+
+  function checkAnswer(chosen, q) {
+    if (answered) return;
+    answered = true;
+    const correct = chosen === q.answer;
+    document.querySelectorAll('.rhyme-choice').forEach(b => {
+      b.disabled = true;
+      if (b.querySelector('.rc-word').textContent === q.answer) {
+        b.classList.add('correct-ans');
+        b.innerHTML += `<span class="rc-rhymes-badge">✓ rhymes!</span>`;
+      } else if (b.querySelector('.rc-word').textContent === chosen && !correct) {
+        b.classList.add('wrong-ans');
+      }
+    });
+    const fb = document.getElementById('feedback');
+    if (correct) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = `✅ Yes! "${q.word}" and "${q.answer}" rhyme!`;
+      Speech.speakFeedback(true);
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.textContent = `❌ "${q.word}" rhymes with "${q.answer}"`;
+      Speech.speakFeedback(false);
+    }
+    document.getElementById('score').textContent = score;
+    updateTrack(qIdx, correct);
+    setTimeout(() => { qIdx++; qIdx < 10 ? showQ() : showResult(); }, 1600);
+  }
+
+  function showResult() {
+    document.getElementById('gameArea').classList.add('hidden');
+    document.getElementById('resultArea').classList.remove('hidden');
+    const stars = Progress.starsForScore(score, 10);
+    const pct = score / 10;
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    document.getElementById('resultEmoji').textContent = pct >= 0.8 ? '🎉' : pct >= 0.5 ? '😊' : '💪';
+    document.getElementById('resultTitle').textContent = pct >= 0.8 ? 'Rhyme Master!' : 'Good Try!';
+    document.getElementById('resultMsg').textContent = pct >= 0.8 ? 'You have a great ear for rhymes!' : 'Keep listening for rhyming patterns!';
+    Speech.speak(`You got ${score} out of 10! ${pct >= 0.8 ? 'You are a rhyme master!' : 'Great effort!'}`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score, stars });
+  }
+
+  startGame();
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Letter | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .puzzle-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 40px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .puzzle-emoji { font-size: 6rem; margin-bottom: 16px; cursor: pointer; display: block; transition: transform 0.15s; }
+    .puzzle-emoji:hover { transform: scale(1.05); }
+    .blank-display {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .letter-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      border: 3px solid var(--border);
+      background: var(--bg);
+      font-size: 2.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .letter-box.blank {
+      border-style: dashed;
+      border-color: #667EEA;
+      background: #EEF1FF;
+      color: #667EEA;
+      font-size: 2rem;
+    }
+    .letter-box.filled {
+      background: linear-gradient(135deg, #667EEA, #764BA2);
+      border-color: transparent;
+      color: white;
+      animation: pop 0.3s ease;
+    }
+    .letter-box.correct-flash {
+      background: linear-gradient(135deg, #27AE60, #2ECC71);
+      border-color: transparent;
+      color: white;
+    }
+    .letter-box.wrong-flash {
+      background: linear-gradient(135deg, #E74C3C, #C0392B);
+      border-color: transparent;
+      color: white;
+      animation: shake 0.4s ease;
+    }
+    .word-underline {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 8px;
+      letter-spacing: 4px;
+      font-weight: 700;
+    }
+    .choices-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .letter-choice {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: white;
+      font-size: 2rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-choice:hover { border-color: #667EEA; background: #EEF1FF; transform: scale(1.1); }
+    .letter-choice.correct-ans { background: #D5F5E3; border-color: #27AE60; color: #1E8449; animation: bounce 0.5s; }
+    .letter-choice.wrong-ans   { background: #FADBD8; border-color: #E74C3C; color: #C0392B; animation: shake 0.4s; }
+    .vowel-hint {
+      display: inline-block;
+      background: #FFF8E1;
+      border: 2px solid #F59E0B;
+      color: #7B5E00;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .progress-strip {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .streak-display {
+      display: flex;
+      gap: 6px;
+    }
+    .streak-star { font-size: 1.2rem; transition: all 0.3s; }
+    @media (max-width: 480px) {
+      .letter-box { width: 58px; height: 58px; font-size: 1.8rem; }
+      .letter-choice { width: 64px; height: 64px; font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>🔠 Missing Letter</h2>
+    <p>Find the missing letter to complete the word!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">✅ <span id="score">0</span> correct</span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="progress-strip">
+    <div class="progress-bar" style="flex:1">
+      <div class="progress-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <span style="font-size:0.85rem;color:var(--text-light);white-space:nowrap">
+      <span id="qNum">1</span>/20
+    </span>
+    <div class="streak-display" id="streakDisplay"></div>
+  </div>
+
+  <div id="gameArea">
+
+    <div class="puzzle-card">
+      <span class="puzzle-emoji" id="puzzleEmoji" onclick="speakCurrent()">🐱</span>
+      <div class="blank-display" id="blankDisplay"></div>
+      <div class="word-underline" id="wordUnderline"></div>
+      <div style="color:var(--text-light);font-size:0.9rem;margin-top:8px">Tap the correct missing letter</div>
+    </div>
+
+    <div id="vowelHintArea"></div>
+    <div id="hintArea"></div>
+
+    <div class="choices-row" id="choicesRow"></div>
+    <div class="feedback" id="feedback"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn" style="background:var(--bg);color:var(--text-light);font-size:0.85rem;padding:8px 16px" onclick="showHint()">💡 Hint</button>
+    </div>
+
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <div class="result-screen">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Word Detective!</h2>
+      <div class="result-score"><span id="finalScore">0</span>/20</div>
+      <div class="stars mt-8" id="resultStars"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startGame()">🔄 Play Again</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'missing-letter';
+  let questions = [], qIdx = 0, score = 0, streak = 0, answered = false;
+
+  function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+
+  function startGame() {
+    questions = shuffle(GameData.missingLetter);
+    qIdx = 0; score = 0; streak = 0; answered = false;
+    document.getElementById('score').textContent = 0;
+    document.getElementById('gameArea').classList.remove('hidden');
+    document.getElementById('resultArea').classList.add('hidden');
+    buildStreakDisplay();
+    showQ();
+  }
+
+  function buildStreakDisplay() {
+    const s = document.getElementById('streakDisplay');
+    s.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'streak-star';
+      sp.id = 'ss' + i;
+      sp.textContent = '☆';
+      s.appendChild(sp);
+    }
+  }
+
+  function updateStreak(correct) {
+    if (correct) {
+      if (streak < 5) {
+        const el = document.getElementById('ss' + streak);
+        if (el) el.textContent = '⭐';
+      }
+      streak++;
+    } else {
+      streak = 0;
+      document.querySelectorAll('.streak-star').forEach(s => s.textContent = '☆');
+    }
+  }
+
+  function showQ() {
+    answered = false;
+    document.getElementById('hintArea').innerHTML = '';
+    document.getElementById('vowelHintArea').innerHTML = '';
+    document.getElementById('feedback').className = 'feedback';
+    const q = questions[qIdx];
+
+    document.getElementById('qNum').textContent = qIdx + 1;
+    document.getElementById('progressBar').style.width = (qIdx / questions.length * 100) + '%';
+    document.getElementById('puzzleEmoji').textContent = q.emoji;
+    document.getElementById('wordUnderline').textContent = q.blank;
+
+    if (q.vowel) {
+      document.getElementById('vowelHintArea').innerHTML =
+        `<div class="vowel-hint" style="text-align:center;display:block">🔡 The missing letter is a <strong>vowel</strong> (a, e, i, o, u)</div>`;
+    }
+
+    buildBlankDisplay(q);
+    buildChoices(q);
+
+    setTimeout(() => Speech.speak(`Fill in the missing letter. The word is ${q.word}`, { rate: 0.8 }), 300);
+  }
+
+  function buildBlankDisplay(q) {
+    const container = document.getElementById('blankDisplay');
+    container.innerHTML = '';
+    const blanked = q.blank;
+    const VOWELS = new Set(['a','e','i','o','u']);
+    for (let i = 0; i < blanked.length; i++) {
+      const ch = blanked[i];
+      if (ch === '_') {
+        const box = document.createElement('div');
+        box.className = 'letter-box blank';
+        box.id = 'blankBox';
+        box.textContent = '?';
+        container.appendChild(box);
+      } else {
+        const box = document.createElement('div');
+        box.className = 'letter-box' + (VOWELS.has(ch.toLowerCase()) ? '' : '');
+        box.style.background = VOWELS.has(ch.toLowerCase()) ? '#FFF8E1' : '#EEF1FF';
+        box.style.borderColor = VOWELS.has(ch.toLowerCase()) ? '#F59E0B' : '#9DA8FF';
+        box.style.color = VOWELS.has(ch.toLowerCase()) ? '#7B5E00' : '#4055DB';
+        box.textContent = ch;
+        container.appendChild(box);
+      }
+    }
+  }
+
+  function buildChoices(q) {
+    const row = document.getElementById('choicesRow');
+    row.innerHTML = '';
+    shuffle(q.choices).forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'letter-choice';
+      btn.textContent = c;
+      btn.addEventListener('click', () => checkAnswer(c, q));
+      row.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(chosen, q) {
+    if (answered) return;
+    answered = true;
+    const correct = chosen === q.missing;
+    const blankBox = document.getElementById('blankBox');
+    document.querySelectorAll('.letter-choice').forEach(b => {
+      b.disabled = true;
+      if (b.textContent === q.missing) b.classList.add('correct-ans');
+      else if (b.textContent === chosen && !correct) b.classList.add('wrong-ans');
+    });
+    if (blankBox) {
+      blankBox.textContent = q.missing;
+      blankBox.className = 'letter-box ' + (correct ? 'correct-flash' : 'wrong-flash');
+    }
+    const fb = document.getElementById('feedback');
+    if (correct) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = `✅ "${q.word}" — perfect!`;
+      Speech.speakWord(q.word);
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.textContent = `❌ The missing letter is "${q.missing}" → ${q.word}`;
+      Speech.speak(`The answer is ${q.missing}. ${q.word}`, { rate: 0.75 });
+    }
+    document.getElementById('score').textContent = score;
+    updateStreak(correct);
+    setTimeout(() => {
+      qIdx++;
+      if (qIdx >= questions.length) showResult();
+      else showQ();
+    }, 1500);
+  }
+
+  function speakCurrent() { if (questions[qIdx]) Speech.speakWord(questions[qIdx].word); }
+
+  function showHint() {
+    const q = questions[qIdx];
+    document.getElementById('hintArea').innerHTML = `
+      <div style="background:#FEF9E7;border:2px solid #F39C12;border-radius:10px;padding:12px 18px;text-align:center;font-weight:700;font-size:0.9rem;color:#7B5E00;margin-bottom:12px">
+        💡 The word is <strong>"${q.word}"</strong>. What letter is missing from <strong>${q.blank}</strong>?
+      </div>
+    `;
+  }
+
+  function showResult() {
+    document.getElementById('gameArea').classList.add('hidden');
+    document.getElementById('resultArea').classList.remove('hidden');
+    const stars = Progress.starsForScore(score, questions.length);
+    const pct = score / questions.length;
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    document.getElementById('resultEmoji').textContent = pct >= 0.85 ? '🏆' : pct >= 0.6 ? '🎉' : '💪';
+    document.getElementById('resultTitle').textContent = pct >= 0.85 ? 'Word Detective!' : pct >= 0.6 ? 'Nice Work!' : 'Keep Trying!';
+    document.getElementById('resultMsg').textContent = pct >= 0.85 ? 'You found every missing letter!' : pct >= 0.6 ? 'You\'re building great phonics skills!' : 'Practice makes perfect!';
+    Speech.speak(`You got ${score} out of ${questions.length}!`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score, stars });
+  }
+
+  startGame();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .match-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .match-stat { font-size: 1rem; font-weight: 700; }
+    .match-stat span { color: #667EEA; }
+    .size-btns { display: flex; gap: 8px; }
+    .size-btn {
+      padding: 8px 16px; border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white; cursor: pointer;
+      font-size: 0.85rem; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .size-btn.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+
+    .card-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .mem-card {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      cursor: pointer;
+      perspective: 300px;
+      position: relative;
+    }
+    .mem-card-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.4s;
+      border-radius: 14px;
+    }
+    .mem-card.flipped .mem-card-inner { transform: rotateY(180deg); }
+    .mem-card.matched .mem-card-inner { transform: rotateY(180deg); }
+    .mem-card.matched .mem-back { background: #D5F5E3 !important; border-color: #27AE60 !important; }
+
+    .mem-front, .mem-back {
+      position: absolute; inset: 0;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .mem-front {
+      background: linear-gradient(135deg, #667EEA, #764BA2);
+      font-size: 1.8rem;
+      color: rgba(255,255,255,0.4);
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+    .mem-back {
+      transform: rotateY(180deg);
+      background: white;
+      border: 3px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .mem-back.is-word {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text);
+      border-color: #9DA8FF;
+      background: #EEF1FF;
+    }
+    .mem-back.is-emoji {
+      font-size: 2.2rem;
+      border-color: #F59E0B;
+      background: #FFF8E1;
+    }
+
+    .match-celebrate {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.95);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 200;
+      text-align: center;
+      padding: 40px;
+      animation: slideUp 0.4s ease;
+    }
+    .match-celebrate h2 { margin: 16px 0 8px; }
+    .match-stat-big { font-size: 2.5rem; font-weight: 900; color: #667EEA; }
+
+    @media (max-width: 480px) {
+      .mem-back.is-word { font-size: 1rem; }
+      .mem-back.is-emoji { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>🃏 Memory Match</h2>
+    <p>Match each word card with its picture card!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">Pairs: <span id="matchedCount">0</span></span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="match-controls">
+    <div>
+      <div class="match-stat">Pairs found: <span id="pairsFound">0</span>/<span id="totalPairs">8</span></div>
+      <div class="match-stat" style="margin-top:4px;font-size:0.85rem">Flips: <span id="flipCount">0</span></div>
+    </div>
+    <div class="size-btns">
+      <button class="size-btn active" onclick="startGame(8,this)">Easy (8)</button>
+      <button class="size-btn" onclick="startGame(12,this)">Medium (12)</button>
+      <button class="size-btn" onclick="startGame(16,this)">Hard (16)</button>
+    </div>
+    <button class="btn btn-primary" style="padding:10px 20px;font-size:0.9rem" onclick="startGame(currentSize,null)">🔄 New Game</button>
+  </div>
+
+  <div class="card-grid" id="cardGrid"></div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'memory-match';
+  let cards = [], flipped = [], matched = 0, flips = 0, canFlip = true;
+  let currentSize = 8;
+  let startTime = null;
+
+  function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+
+  function startGame(pairCount, btn) {
+    if (btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    currentSize = pairCount;
+    flipped = []; matched = 0; flips = 0; canFlip = true;
+    startTime = Date.now();
+    document.getElementById('pairsFound').textContent = 0;
+    document.getElementById('totalPairs').textContent = pairCount;
+    document.getElementById('matchedCount').textContent = 0;
+    document.getElementById('flipCount').textContent = 0;
+
+    const pairs = shuffle(GameData.memoryPairs).slice(0, pairCount);
+    cards = [];
+    pairs.forEach(p => {
+      cards.push({ id: p.word + '_word', match: p.word, type: 'word', content: p.word });
+      cards.push({ id: p.word + '_emoji', match: p.word, type: 'emoji', content: p.emoji });
+    });
+    cards = shuffle(cards);
+
+    const cols = pairCount <= 8 ? 4 : pairCount <= 12 ? 4 : 4;
+    const grid = document.getElementById('cardGrid');
+    grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    grid.innerHTML = '';
+
+    cards.forEach((card, i) => {
+      const div = document.createElement('div');
+      div.className = 'mem-card';
+      div.id = 'mc_' + i;
+      div.innerHTML = `
+        <div class="mem-card-inner">
+          <div class="mem-front">📖</div>
+          <div class="mem-back ${card.type === 'word' ? 'is-word' : 'is-emoji'}">${card.content}</div>
+        </div>
+      `;
+      div.addEventListener('click', () => flipCard(i));
+      grid.appendChild(div);
+    });
+
+    // Set column layout for larger sizes
+    if (pairCount === 12) grid.style.gridTemplateColumns = 'repeat(6,1fr)';
+    if (pairCount === 16) grid.style.gridTemplateColumns = 'repeat(8,1fr)';
+  }
+
+  function flipCard(i) {
+    if (!canFlip) return;
+    const card = cards[i];
+    const el = document.getElementById('mc_' + i);
+    if (!el || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+
+    el.classList.add('flipped');
+    flips++;
+    document.getElementById('flipCount').textContent = flips;
+    if (card.type === 'word') Speech.speakWord(card.content);
+    else Speech.speakWord(card.match);
+
+    flipped.push(i);
+    if (flipped.length === 2) checkMatch();
+  }
+
+  function checkMatch() {
+    canFlip = false;
+    const [a, b] = flipped;
+    const cardA = cards[a], cardB = cards[b];
+
+    if (cardA.match === cardB.match && cardA.type !== cardB.type) {
+      // Match!
+      setTimeout(() => {
+        document.getElementById('mc_' + a).classList.add('matched');
+        document.getElementById('mc_' + b).classList.add('matched');
+        matched++;
+        document.getElementById('pairsFound').textContent = matched;
+        document.getElementById('matchedCount').textContent = matched;
+        Speech.speakFeedback(true);
+        flipped = [];
+        canFlip = true;
+        if (matched === currentSize) celebrate();
+      }, 400);
+    } else {
+      setTimeout(() => {
+        document.getElementById('mc_' + a).classList.remove('flipped');
+        document.getElementById('mc_' + b).classList.remove('flipped');
+        flipped = [];
+        canFlip = true;
+      }, 900);
+    }
+  }
+
+  function celebrate() {
+    const elapsed = Math.round((Date.now() - startTime) / 1000);
+    const mins = Math.floor(elapsed / 60);
+    const secs = elapsed % 60;
+    const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+    const stars = flips <= currentSize * 2.5 ? 3 : flips <= currentSize * 3.5 ? 2 : 1;
+
+    const div = document.createElement('div');
+    div.className = 'match-celebrate';
+    div.innerHTML = `
+      <div style="font-size:5rem">🎉</div>
+      <h2>All Pairs Matched!</h2>
+      <div class="match-stat-big">${currentSize}/${currentSize}</div>
+      <div class="stars" style="font-size:2rem;margin:8px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <p style="color:var(--text-light);margin-top:8px">
+        Time: <strong>${timeStr}</strong> · Flips: <strong>${flips}</strong>
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="document.querySelector('.match-celebrate').remove();startGame(${currentSize},null)">🔄 Play Again</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    `;
+    document.body.appendChild(div);
+    Speech.speak(`Congratulations! You matched all ${currentSize} pairs in ${timeStr}!`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score: matched, stars });
+  }
+
+  startGame(8, null);
+</script>
+</body>
+</html>
