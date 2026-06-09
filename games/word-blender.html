@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Blender | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .word-display {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .word-emoji { font-size: 5rem; cursor: pointer; transition: transform 0.15s; display: block; margin: 0 auto 10px; }
+    .word-emoji:hover { transform: scale(1.05); }
+    .tiles-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .word-tile {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: white;
+      font-size: 2.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--border);
+      user-select: none;
+    }
+    .word-tile:hover { transform: translateY(-5px); box-shadow: 0 9px 0 #D0D8FF; border-color: #667EEA; }
+    .word-tile:active { transform: translateY(0); box-shadow: 0 2px 0 var(--border); }
+    .word-tile.consonant { background: #EEF1FF; border-color: #9DA8FF; color: #4055DB; }
+    .word-tile.vowel    { background: #FFF8E1; border-color: #FBC02D; color: #7B5E00; }
+    .word-tile.tapped {
+      transform: scale(1.12) translateY(-5px);
+      box-shadow: 0 8px 0 #4055DB;
+    }
+    .word-tile.consonant.tapped { background: #667EEA; color: white; border-color: #4055DB; }
+    .word-tile.vowel.tapped    { background: #F59E0B; color: white; border-color: #B45309; }
+    .plus-sign { font-size: 1.8rem; font-weight: 900; color: var(--text-light); }
+    .blend-result-area {
+      background: #F0F4FF;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      margin: 16px 0;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .blended-word {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #4055DB;
+      cursor: pointer;
+    }
+    .blend-arrow { font-size: 1.4rem; color: var(--text-light); margin: 10px 0; text-align: center; }
+    .controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .step-indicator {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .step-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
+    .step-dot.active { background: #667EEA; width: 28px; border-radius: 6px; }
+    .step-dot.done { background: #27AE60; }
+    .word-counter {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .instruction-bar {
+      background: #EEF1FF;
+      border-radius: 10px;
+      padding: 12px 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #4055DB;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>🔗 Word Blender</h2>
+    <p>Tap each letter tile to hear its sound, then blend them together!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">Score: <span id="score">0</span></span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="word-counter" id="wordCounter">Word 1 of 20</div>
+
+  <div id="gameArea">
+
+    <div class="instruction-bar" id="instructionBar">
+      👆 Tap each letter tile to hear the sound!
+    </div>
+
+    <div class="word-display">
+      <span class="word-emoji" id="wordEmoji" onclick="speakCurrentWord()">🐱</span>
+      <div id="tilesRow" class="tiles-row"></div>
+    </div>
+
+    <div class="blend-arrow" id="blendArrow">▼ Blend them together!</div>
+
+    <div class="blend-result-area" id="blendResultArea">
+      <div style="color:var(--text-light);font-size:0.95rem">Tap all letters first, then tap "Blend!"</div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="blendBtn" onclick="blendWord()">🔗 Blend!</button>
+      <button class="btn" style="background:var(--bg);color:var(--text)" onclick="nextWord()">→ Next Word</button>
+    </div>
+
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <div class="result-screen">
+      <div class="result-emoji">🎉</div>
+      <h2>All Words Blended!</h2>
+      <div class="result-score" id="finalScore">0/20</div>
+      <div class="stars mt-16" id="resultStars">⭐⭐⭐</div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startGame()">🔄 Play Again</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'word-blender';
+  const VOWELS = new Set(['a','e','i','o','u']);
+  let wordList = [];
+  let currentIdx = 0;
+  let score = 0;
+  let tappedTiles = new Set();
+  let blended = false;
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startGame() {
+    wordList = shuffle(GameData.cvcWords);
+    currentIdx = 0;
+    score = 0;
+    document.getElementById('score').textContent = 0;
+    document.getElementById('gameArea').classList.remove('hidden');
+    document.getElementById('resultArea').classList.add('hidden');
+    showWord();
+  }
+
+  function showWord() {
+    tappedTiles = new Set();
+    blended = false;
+    const w = wordList[currentIdx];
+    document.getElementById('wordCounter').textContent = `Word ${currentIdx + 1} of ${wordList.length}`;
+    document.getElementById('wordEmoji').textContent = w.emoji;
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('instructionBar').textContent = '👆 Tap each letter tile to hear the sound!';
+
+    document.getElementById('blendResultArea').innerHTML =
+      `<div style="color:var(--text-light);font-size:0.95rem">Tap all letters first, then tap "Blend!"</div>`;
+
+    const row = document.getElementById('tilesRow');
+    row.innerHTML = '';
+
+    w.tiles.forEach((letter, i) => {
+      if (i > 0) {
+        const plus = document.createElement('span');
+        plus.className = 'plus-sign';
+        plus.textContent = '+';
+        row.appendChild(plus);
+      }
+      const tile = document.createElement('button');
+      tile.className = 'word-tile ' + (VOWELS.has(letter) ? 'vowel' : 'consonant');
+      tile.textContent = letter;
+      tile.dataset.idx = i;
+      tile.addEventListener('click', () => tapTile(tile, letter, i, w.tiles.length));
+      row.appendChild(tile);
+    });
+
+    // Auto-speak the word image hint
+    setTimeout(() => Speech.speakWord(w.word), 500);
+  }
+
+  function tapTile(tile, letter, idx, total) {
+    tile.classList.add('tapped');
+    tappedTiles.add(idx);
+    Speech.speakLetter(letter);
+
+    if (tappedTiles.size === total) {
+      document.getElementById('instructionBar').textContent = '🎵 Now tap "Blend!" to hear the full word!';
+      document.getElementById('blendBtn').classList.add('animate-pop');
+      setTimeout(() => document.getElementById('blendBtn').classList.remove('animate-pop'), 400);
+    }
+  }
+
+  function blendWord() {
+    const w = wordList[currentIdx];
+    const allTapped = tappedTiles.size === w.tiles.length;
+
+    // Animate tiles sliding together
+    const phonics = w.tiles.map(l => Speech.phonicsSound(l));
+    Speech.speakBlend(phonics);
+
+    document.getElementById('blendResultArea').innerHTML = `
+      <div>
+        <div style="font-size:0.9rem;color:var(--text-light);margin-bottom:6px">${w.tiles.join(' + ')}</div>
+        <div class="blended-word animate-pop" onclick="Speech.speakWord('${w.word}')">${w.word} ${w.emoji}</div>
+        <div style="font-size:0.82rem;color:var(--text-light);margin-top:8px">Tap to hear again</div>
+      </div>
+    `;
+
+    blended = true;
+    if (!allTapped) {
+      document.getElementById('feedback').className = 'feedback correct';
+      document.getElementById('feedback').textContent = `✅ "${w.word}" — you did it!`;
+    } else {
+      document.getElementById('feedback').className = 'feedback correct';
+      document.getElementById('feedback').textContent = `✅ "${w.word}" — great blending!`;
+    }
+
+    score++;
+    document.getElementById('score').textContent = score;
+    Progress.addExplored(GAME_ID, w.word);
+
+    setTimeout(() => nextWord(), 2000);
+  }
+
+  function nextWord() {
+    currentIdx++;
+    if (currentIdx >= wordList.length) {
+      showResult();
+    } else {
+      showWord();
+    }
+  }
+
+  function speakCurrentWord() {
+    Speech.speakWord(wordList[currentIdx].word);
+  }
+
+  function showResult() {
+    document.getElementById('gameArea').classList.add('hidden');
+    document.getElementById('resultArea').classList.remove('hidden');
+    const stars = Progress.starsForScore(score, wordList.length);
+    document.getElementById('finalScore').textContent = `${score}/${wordList.length}`;
+    document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    Speech.speak(`Amazing! You blended ${score} words! You are a reading champion!`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score, stars });
+  }
+
+  startGame();
+</script>
+</body>
+</html>

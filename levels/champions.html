@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Champions — Ages 10–12 | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .level-hero { background: linear-gradient(135deg, #E67E22, #F39C12, #F5B041); color: white; padding: 70px 20px 90px; text-align: center; }
+    .level-hero .badge { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 50px; display: inline-block; padding: 6px 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
+    .games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .level-game-card { background: white; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: all 0.2s; display: block; }
+    .level-game-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .lg-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .affix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 24px; }
+    .affix-card { background: white; border-radius: var(--radius-sm); padding: 18px; box-shadow: var(--shadow); text-align: center; cursor: pointer; transition: all 0.2s; border-top: 4px solid var(--champions); }
+    .affix-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .affix { font-size: 1.6rem; font-weight: 900; color: var(--champions-dark); }
+    .affix-meaning { font-size: 0.8rem; color: var(--text-light); margin-top: 4px; }
+    .affix-example { font-size: 0.88rem; font-weight: 600; color: #2980B9; margin-top: 6px; }
+    .syllable-demo { background: white; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-top: 24px; }
+    .syl-word { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .syl-part { padding: 10px 16px; background: var(--champions-light); color: var(--champions-dark); border-radius: 10px; font-size: 1.4rem; font-weight: 900; cursor: pointer; border: 2px solid var(--champions); transition: all 0.2s; }
+    .syl-dot { align-self: center; font-size: 1.5rem; font-weight: 900; color: #E67E22; }
+    .syl-part:hover { background: var(--champions); color: white; transform: scale(1.05); }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">📚 PhonicsWorld</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="level-hero">
+  <span class="badge">🏆 LEVEL 4 · AGES 10–12</span>
+  <div style="font-size:5rem;margin:16px 0;animation:float 3s ease-in-out infinite;display:inline-block">🏆</div>
+  <h1>Champion Readers!</h1>
+  <p style="font-size:1.2rem;opacity:0.9;max-width:500px;margin:16px auto">Long vowels, syllables, prefixes and suffixes — and stories that challenge you to think deep!</p>
+  <a href="../games/story-reader.html" class="btn btn-white btn-large" style="margin-top:28px">📖 Read the Dragon Story!</a>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Prefixes &amp; Suffixes</h2>
+      <p>Tap each one to hear what it means — they unlock thousands of new words!</p>
+      <div class="section-divider"></div>
+    </div>
+    <h3 style="margin-bottom:8px">Prefixes (word beginnings)</h3>
+    <div class="affix-grid">
+      <div class="affix-card" onclick="Speech.speak('un means not or opposite')">
+        <div class="affix">un–</div>
+        <div class="affix-meaning">not / opposite</div>
+        <div class="affix-example">undo, unhappy, unfair</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('re means again')">
+        <div class="affix">re–</div>
+        <div class="affix-meaning">again</div>
+        <div class="affix-example">redo, replay, rewrite</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('pre means before')">
+        <div class="affix">pre–</div>
+        <div class="affix-meaning">before</div>
+        <div class="affix-example">preview, precook, preschool</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('dis means not or away')">
+        <div class="affix">dis–</div>
+        <div class="affix-meaning">not / away</div>
+        <div class="affix-example">disagree, dislike, dismiss</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('mis means wrongly')">
+        <div class="affix">mis–</div>
+        <div class="affix-meaning">wrongly</div>
+        <div class="affix-example">mistake, misread, mislabel</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('over means too much or above')">
+        <div class="affix">over–</div>
+        <div class="affix-meaning">too much / above</div>
+        <div class="affix-example">overdo, overeat, overlook</div>
+      </div>
+    </div>
+
+    <h3 style="margin: 32px 0 8px">Suffixes (word endings)</h3>
+    <div class="affix-grid">
+      <div class="affix-card" onclick="Speech.speak('ing means currently doing')">
+        <div class="affix">–ing</div>
+        <div class="affix-meaning">action in progress</div>
+        <div class="affix-example">running, singing, jumping</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('er means one who does or more')">
+        <div class="affix">–er</div>
+        <div class="affix-meaning">one who / more</div>
+        <div class="affix-example">teacher, faster, runner</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('ful means full of')">
+        <div class="affix">–ful</div>
+        <div class="affix-meaning">full of</div>
+        <div class="affix-example">helpful, joyful, hopeful</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('less means without')">
+        <div class="affix">–less</div>
+        <div class="affix-meaning">without</div>
+        <div class="affix-example">helpless, fearless, restless</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('tion means the act of')">
+        <div class="affix">–tion</div>
+        <div class="affix-meaning">the act of</div>
+        <div class="affix-example">action, creation, solution</div>
+      </div>
+      <div class="affix-card" onclick="Speech.speak('ly means in a manner')">
+        <div class="affix">–ly</div>
+        <div class="affix-meaning">in a manner of</div>
+        <div class="affix-example">quickly, slowly, kindly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Syllable Practice</h2>
+      <p>Tap each syllable to hear it — then hear the whole word!</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="syllable-demo">
+      <p style="color:var(--text-light);text-align:center;margin-bottom:20px">Tap each part, then tap the full word:</p>
+      <div class="syl-word">
+        <span class="syl-part" onclick="Speech.speak('fan')">fan</span>
+        <span class="syl-dot">·</span>
+        <span class="syl-part" onclick="Speech.speak('tas')">tas</span>
+        <span class="syl-dot">·</span>
+        <span class="syl-part" onclick="Speech.speak('tic')">tic</span>
+      </div>
+      <p style="text-align:center;color:var(--text-light);font-size:0.9rem;">→ <strong style="cursor:pointer;color:#E67E22" onclick="Speech.speak('fantastic')">fantastic</strong> (3 syllables)</p>
+
+      <div class="syl-word" style="margin-top:20px">
+        <span class="syl-part" onclick="Speech.speak('cel')">cel</span>
+        <span class="syl-dot">·</span>
+        <span class="syl-part" onclick="Speech.speak('e')">e</span>
+        <span class="syl-dot">·</span>
+        <span class="syl-part" onclick="Speech.speak('bra')">bra</span>
+        <span class="syl-dot">·</span>
+        <span class="syl-part" onclick="Speech.speak('tion')">tion</span>
+      </div>
+      <p style="text-align:center;color:var(--text-light);font-size:0.9rem;">→ <strong style="cursor:pointer;color:#E67E22" onclick="Speech.speak('celebration')">celebration</strong> (4 syllables)</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎮 Your Games</h2>
+      <p>Advanced games for Champion-level readers</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="games-row">
+      <a href="../games/phonics-drill.html" class="level-game-card">
+        <div class="lg-icon">⚡</div>
+        <h3>Phonics Drill</h3>
+        <p style="color:var(--text-light);margin-top:8px">Tackle prefixes, suffixes, long vowels, and digraphs in rapid-fire Kumon-style Q&A!</p>
+        <span class="btn btn-warning" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/word-families.html" class="level-game-card">
+        <div class="lg-icon">👨‍👩‍👧</div>
+        <h3>Word Families</h3>
+        <p style="color:var(--text-light);margin-top:8px">Long vowel word families: -ake, -ike, -one and more. See how patterns unlock hundreds of words!</p>
+        <span class="btn btn-warning" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/story-reader.html" class="level-game-card">
+        <div class="lg-icon">🐉</div>
+        <h3>The Dragon Story</h3>
+        <p style="color:var(--text-light);margin-top:8px">Read "The Dragon Who Loved Books" — a rich, 7-page story with 5 comprehension questions!</p>
+        <span class="btn btn-warning" style="margin-top:20px;display:inline-flex">Read Now →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>📚 PhonicsWorld · <a href="../index.html">Home</a></p>
+</footer>
+
+<script src="../js/speech.js"></script>
+</body>
+</html>

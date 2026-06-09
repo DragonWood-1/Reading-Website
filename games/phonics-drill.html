@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phonics Drill | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .drill-header-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .drill-timer {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      min-width: 50px;
+      text-align: center;
+    }
+    .drill-timer.urgent { color: #E74C3C; animation: pulse 0.5s infinite; }
+    .drill-q-num { font-size: 0.9rem; color: var(--text-light); font-weight: 700; }
+
+    .drill-question-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      margin-bottom: 24px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .question-text {
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .question-type {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .drill-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .drill-choice {
+      padding: 18px 16px;
+      border-radius: 14px;
+      border: 3px solid var(--border);
+      background: white;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .drill-choice:hover { border-color: #667EEA; background: #EEF1FF; transform: scale(1.02); }
+    .drill-choice.correct-ans { background: #D5F5E3; border-color: #27AE60; color: #1E8449; animation: bounce 0.5s; }
+    .drill-choice.wrong-ans   { background: #FADBD8; border-color: #E74C3C; color: #C0392B; animation: shake 0.4s; }
+
+    .category-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .cat-btn {
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .cat-btn.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+
+    .streak-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .streak-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+    .streak-dot.hit { background: #F39C12; }
+
+    .start-screen {
+      background: white;
+      border-radius: var(--radius);
+      padding: 48px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .start-screen h2 { margin-bottom: 12px; }
+    .start-screen p { color: var(--text-light); margin-bottom: 24px; }
+    .difficulty-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .diff-btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 3px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .diff-btn.active { border-color: #667EEA; background: #EEF1FF; color: #4055DB; }
+    .diff-btn:hover:not(.active) { border-color: #667EEA; }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>⚡ Phonics Drill</h2>
+    <p>Kumon-style rapid Q&A — answer fast, earn stars!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">⚡ <span id="headerScore">0</span>/10</span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div id="startScreen">
+    <div class="start-screen">
+      <div style="font-size:4rem;margin-bottom:12px">⚡</div>
+      <h2>Phonics Drill</h2>
+      <p>Answer 10 questions as quickly as you can!<br>Each question has one correct answer.</p>
+      <div style="margin-bottom:20px">
+        <p style="font-weight:700;margin-bottom:10px">Choose difficulty:</p>
+        <div class="difficulty-btns">
+          <button class="diff-btn active" data-mode="easy" onclick="setMode(this,'easy')">🌱 Easy<br><small>Letters & Vowels</small></button>
+          <button class="diff-btn" data-mode="medium" onclick="setMode(this,'medium')">📖 Medium<br><small>Blends & Digraphs</small></button>
+          <button class="diff-btn" data-mode="hard" onclick="setMode(this,'hard')">🏆 Hard<br><small>All Topics</small></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-large" onclick="startDrill()">⚡ Start Drill!</button>
+    </div>
+  </div>
+
+  <div id="drillArea" class="hidden">
+    <div class="drill-header-bar">
+      <div>
+        <div class="drill-q-num">Question <span id="qNum">1</span>/10</div>
+        <div class="progress-bar" style="width:200px;margin-top:6px">
+          <div class="progress-fill" id="drillProgress" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="streak-bar" id="streakBar"></div>
+      <div>
+        <div class="drill-timer" id="timer">15</div>
+        <div style="font-size:0.72rem;color:var(--text-light);text-align:center">seconds</div>
+      </div>
+    </div>
+
+    <span class="question-type" id="qType">Letter Sound</span>
+    <div class="drill-question-card">
+      <div class="question-text" id="questionText">Loading...</div>
+    </div>
+
+    <div class="drill-choices" id="drillChoices"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div id="resultArea" class="hidden">
+    <div class="result-screen">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Drill Complete!</h2>
+      <div class="result-score"><span id="finalScore">0</span>/10</div>
+      <div class="stars mt-8" id="resultStars">⭐⭐⭐</div>
+      <div class="result-msg" id="resultMsg">Excellent work!</div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:20px;margin:20px 0" id="reviewArea"></div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="showStart()">🔄 Try Again</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'phonics-drill';
+  let questions = [];
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+  let timerInterval = null;
+  let timeLeft = 15;
+  let mode = 'easy';
+  let results = [];
+
+  const modeFilters = {
+    easy:   q => ['letter-sound','vowel'].includes(q.type),
+    medium: q => ['blend','digraph','word'].includes(q.type),
+    hard:   q => true
+  };
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function setMode(btn, m) {
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = m;
+  }
+
+  function showStart() {
+    document.getElementById('startScreen').classList.remove('hidden');
+    document.getElementById('drillArea').classList.add('hidden');
+    document.getElementById('resultArea').classList.add('hidden');
+  }
+
+  function startDrill() {
+    const pool = GameData.phonicsDrill.filter(modeFilters[mode]);
+    questions = shuffle(pool).slice(0, 10);
+    currentQ = 0;
+    score = 0;
+    results = [];
+    answered = false;
+    document.getElementById('headerScore').textContent = '0';
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('drillArea').classList.remove('hidden');
+    document.getElementById('resultArea').classList.add('hidden');
+    buildStreakBar();
+    showQuestion();
+  }
+
+  function buildStreakBar() {
+    const bar = document.getElementById('streakBar');
+    bar.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+      const d = document.createElement('div');
+      d.className = 'streak-dot';
+      d.id = 'sdot' + i;
+      bar.appendChild(d);
+    }
+  }
+
+  function showQuestion() {
+    clearInterval(timerInterval);
+    answered = false;
+    timeLeft = 15;
+    const q = questions[currentQ];
+
+    document.getElementById('qNum').textContent = currentQ + 1;
+    document.getElementById('drillProgress').style.width = (currentQ / 10 * 100) + '%';
+    document.getElementById('questionText').textContent = q.q;
+    document.getElementById('qType').textContent = q.type.replace('-', ' ').toUpperCase();
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('timer').textContent = timeLeft;
+    document.getElementById('timer').classList.remove('urgent');
+
+    // Build choices
+    const choicesEl = document.getElementById('drillChoices');
+    choicesEl.innerHTML = '';
+    shuffle(q.choices).forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'drill-choice';
+      btn.textContent = c;
+      btn.addEventListener('click', () => checkAnswer(c, q));
+      choicesEl.appendChild(btn);
+    });
+
+    // Timer
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      document.getElementById('timer').textContent = timeLeft;
+      if (timeLeft <= 5) document.getElementById('timer').classList.add('urgent');
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timeOut(q);
+      }
+    }, 1000);
+
+    Speech.speak(q.q, { rate: 0.8 });
+  }
+
+  function timeOut(q) {
+    if (answered) return;
+    answered = true;
+    const btns = document.querySelectorAll('.drill-choice');
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === q.answer) b.classList.add('correct-ans');
+    });
+    document.getElementById('feedback').className = 'feedback incorrect';
+    document.getElementById('feedback').textContent = `⏱️ Time's up! The answer was: ${q.answer}`;
+    results.push({ q: q.q, correct: false, correctAnswer: q.answer });
+    updateDot(currentQ, false);
+    setTimeout(advance, 1500);
+  }
+
+  function checkAnswer(selected, q) {
+    if (answered) return;
+    answered = true;
+    clearInterval(timerInterval);
+
+    const correct = selected === q.answer;
+    const btns = document.querySelectorAll('.drill-choice');
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === q.answer) b.classList.add('correct-ans');
+      else if (b.textContent === selected && !correct) b.classList.add('wrong-ans');
+    });
+
+    const fb = document.getElementById('feedback');
+    if (correct) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = '✅ Correct!';
+      Speech.speakFeedback(true);
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.textContent = `❌ The answer was: ${q.answer}`;
+      Speech.speakFeedback(false);
+    }
+
+    document.getElementById('headerScore').textContent = score;
+    results.push({ q: q.q, correct, correctAnswer: q.answer });
+    updateDot(currentQ, correct);
+    setTimeout(advance, 1400);
+  }
+
+  function updateDot(idx, correct) {
+    const d = document.getElementById('sdot' + idx);
+    if (d) { d.classList.add('hit'); d.style.background = correct ? '#27AE60' : '#E74C3C'; }
+  }
+
+  function advance() {
+    currentQ++;
+    if (currentQ < questions.length) showQuestion();
+    else showResult();
+  }
+
+  function showResult() {
+    clearInterval(timerInterval);
+    document.getElementById('drillArea').classList.add('hidden');
+    document.getElementById('resultArea').classList.remove('hidden');
+
+    const stars = Progress.starsForScore(score, 10);
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    const pct = score / 10;
+    const emoji = pct >= 0.9 ? '🏆' : pct >= 0.7 ? '🎉' : pct >= 0.5 ? '😊' : '💪';
+    const title = pct >= 0.9 ? 'Perfect Drill!' : pct >= 0.7 ? 'Great Job!' : pct >= 0.5 ? 'Good Effort!' : 'Keep Practicing!';
+    const msg   = pct >= 0.9 ? 'You aced every question!' : pct >= 0.7 ? 'You\'re really improving!' : pct >= 0.5 ? 'Practice makes perfect!' : 'Try the easy mode first!';
+
+    document.getElementById('resultEmoji').textContent = emoji;
+    document.getElementById('resultTitle').textContent = title;
+    document.getElementById('resultMsg').textContent = msg;
+
+    const wrong = results.filter(r => !r.correct);
+    if (wrong.length > 0) {
+      document.getElementById('reviewArea').innerHTML = `
+        <p style="font-weight:700;margin-bottom:10px;color:var(--text-light)">Review missed answers:</p>
+        ${wrong.map(r => `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:0.9rem">
+          <span style="color:#E74C3C">✗</span> ${r.q} → <strong style="color:#27AE60">${r.correctAnswer}</strong>
+        </div>`).join('')}
+      `;
+    } else {
+      document.getElementById('reviewArea').innerHTML = `<p style="color:#27AE60;font-weight:700;text-align:center">🎯 You got them ALL right!</p>`;
+    }
+
+    Speech.speak(`You scored ${score} out of 10! ${msg}`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score, stars });
+  }
+</script>
+</body>
+</html>

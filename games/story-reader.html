@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Reader | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .story-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .story-select-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 3px solid var(--border);
+      text-align: center;
+    }
+    .story-select-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #667EEA; }
+    .story-select-card.active { border-color: #667EEA; background: #EEF1FF; }
+    .story-cover { font-size: 4rem; margin-bottom: 12px; }
+    .story-select-card h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .story-level-tag {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .story-reader-area {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .story-controls-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 20px;
+      background: #F8F9FF;
+      border-bottom: 2px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .story-controls-bar h3 { flex: 1; font-size: 1.1rem; min-width: 120px; }
+
+    .page-display {
+      padding: 32px;
+    }
+    .page-illustration {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .story-text-area {
+      font-size: 1.4rem;
+      line-height: 2.2;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+    .story-word {
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 6px;
+      transition: all 0.15s;
+      display: inline;
+    }
+    .story-word:hover { background: #EEF1FF; }
+    .story-word.reading { background: #FEF08A; border-radius: 6px; }
+
+    .page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: #F8F9FF;
+      border-top: 2px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .page-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .page-dot.active { background: #667EEA; transform: scale(1.3); }
+    .page-dot.done   { background: #27AE60; }
+
+    .speed-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--text-light);
+    }
+    .speed-slider { width: 80px; cursor: pointer; }
+
+    .comprehension-area {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+    .comp-header { margin-bottom: 20px; }
+    .comp-header h3 { margin-bottom: 6px; }
+    .comp-header p { color: var(--text-light); font-size: 0.9rem; }
+    .comp-q-item { margin-bottom: 20px; }
+    .comp-q-item h4 { font-size: 1rem; margin-bottom: 12px; }
+    .comp-options { display: flex; flex-direction: column; gap: 8px; }
+    .comp-opt {
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      background: white;
+      text-align: left;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .comp-opt:hover { border-color: #667EEA; background: #EEF1FF; }
+    .comp-opt.correct { border-color: #27AE60; background: #D5F5E3; color: #1E8449; }
+    .comp-opt.wrong   { border-color: #E74C3C; background: #FADBD8; color: #C0392B; }
+    .comp-opt:disabled { cursor: default; }
+
+    .comp-result {
+      background: linear-gradient(135deg, #667EEA, #764BA2);
+      color: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .comp-result h3 { color: white; margin-bottom: 8px; }
+    .comp-result p { opacity: 0.9; }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>📖 Story Reader</h2>
+    <p>Read along, tap words to hear them, and answer questions!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">Page <span id="pageIndicator">1</span></span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="story-selector" id="storySelector"></div>
+
+  <div class="story-reader-area" id="storyReaderArea">
+    <div class="story-controls-bar">
+      <h3 id="storyTitle">Pick a story above!</h3>
+      <div class="speed-control">
+        🐢 Speed: <input type="range" class="speed-slider" id="speedSlider" min="40" max="120" value="75">🐇
+      </div>
+      <button class="btn" style="background:#EEF1FF;color:#667EEA;padding:10px 18px;font-size:0.9rem" id="readAloudBtn" onclick="toggleAutoRead()">▶ Read Aloud</button>
+    </div>
+
+    <div class="page-display" id="pageDisplay">
+      <div style="text-align:center;padding:40px;color:var(--text-light)">
+        <div style="font-size:4rem;margin-bottom:16px">📖</div>
+        <p>Choose a story from the cards above to begin!</p>
+      </div>
+    </div>
+
+    <div class="page-nav" id="pageNav" style="display:none">
+      <button class="btn" style="background:var(--bg);color:var(--text);padding:10px 20px" id="prevBtn" onclick="changePage(-1)">← Prev</button>
+      <div class="page-dots" id="pageDots"></div>
+      <button class="btn btn-primary" style="padding:10px 20px" id="nextBtn" onclick="changePage(1)">Next →</button>
+    </div>
+  </div>
+
+  <div id="compArea" class="hidden">
+    <div class="comprehension-area">
+      <div class="comp-header">
+        <h3>📝 Comprehension Questions</h3>
+        <p>How well did you understand the story? Answer these questions!</p>
+      </div>
+      <div id="compQuestions"></div>
+      <div id="compResult" class="hidden"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'story-reader';
+  let currentStory = null;
+  let currentPage = 0;
+  let isReading = false;
+  let readTimeout = null;
+  let compAnswers = {};
+  let wordHighlight = null;
+
+  function init() {
+    buildSelector();
+  }
+
+  function buildSelector() {
+    const sel = document.getElementById('storySelector');
+    sel.innerHTML = '';
+    const levelColors = {
+      seedlings:  { bg: '#E9F4FF', color: '#1F618D', tag: '🌿 Seedlings' },
+      readers:    { bg: '#F5E9FF', color: '#6C3483', tag: '📖 Readers' },
+      champions:  { bg: '#FFF3E9', color: '#CA6F1E', tag: '🏆 Champions' }
+    };
+    GameData.stories.forEach((story, i) => {
+      const lc = levelColors[story.level] || levelColors.readers;
+      const card = document.createElement('div');
+      card.className = 'story-select-card';
+      card.innerHTML = `
+        <div class="story-cover">${story.illustration}</div>
+        <h4>${story.title}</h4>
+        <p style="font-size:0.85rem;color:var(--text-light)">${story.pages.length} pages · ${story.questions.length} questions</p>
+        <span class="story-level-tag" style="background:${lc.bg};color:${lc.color}">${lc.tag}</span>
+      `;
+      card.addEventListener('click', () => loadStory(i, card));
+      sel.appendChild(card);
+    });
+  }
+
+  function loadStory(idx, card) {
+    stopReading();
+    document.querySelectorAll('.story-select-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+
+    currentStory = GameData.stories[idx];
+    currentPage = 0;
+    compAnswers = {};
+
+    document.getElementById('storyTitle').textContent = currentStory.title;
+    document.getElementById('compArea').classList.add('hidden');
+    document.getElementById('compResult').classList.add('hidden');
+    document.getElementById('pageNav').style.display = 'flex';
+
+    buildPageDots();
+    showPage();
+    Progress.addExplored(GAME_ID, currentStory.id);
+  }
+
+  function buildPageDots() {
+    const dots = document.getElementById('pageDots');
+    dots.innerHTML = '';
+    currentStory.pages.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'page-dot' + (i === 0 ? ' active' : '');
+      d.id = 'pdot' + i;
+      d.addEventListener('click', () => goToPage(i));
+      dots.appendChild(d);
+    });
+  }
+
+  function showPage() {
+    stopReading();
+    const page = currentStory.pages[currentPage];
+    const total = currentStory.pages.length;
+
+    document.getElementById('pageIndicator').textContent = `${currentPage + 1}/${total}`;
+    document.getElementById('prevBtn').disabled = currentPage === 0;
+    document.getElementById('nextBtn').textContent = currentPage === total - 1 ? 'Questions →' : 'Next →';
+
+    // Update dots
+    document.querySelectorAll('.page-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentPage);
+      d.classList.toggle('done',   i < currentPage);
+    });
+
+    // Build page content
+    const display = document.getElementById('pageDisplay');
+    const words = page.text.split(' ');
+    const wordSpans = words.map((w, i) =>
+      `<span class="story-word" id="sw${i}" onclick="speakWord('${w.replace(/[^a-zA-Z]/g,'')}','sw${i}')">${w}</span>`
+    ).join(' ');
+
+    display.innerHTML = `
+      <div class="page-illustration">${page.illustration}</div>
+      <div class="story-text-area">${wordSpans}</div>
+      <div style="text-align:center;margin-top:20px;color:var(--text-light);font-size:0.85rem">
+        Page ${currentPage + 1} of ${total} &nbsp;·&nbsp; Tap any word to hear it
+      </div>
+    `;
+
+    // Auto speak page text
+    setTimeout(() => {
+      Speech.speakSentence(page.text);
+    }, 300);
+  }
+
+  function speakWord(word, elId) {
+    if (!word) return;
+    clearHighlight();
+    const el = document.getElementById(elId);
+    if (el) el.classList.add('reading');
+    wordHighlight = elId;
+    Speech.speakWord(word, { onend: () => {
+      clearHighlight();
+    }});
+  }
+
+  function clearHighlight() {
+    if (wordHighlight) {
+      const el = document.getElementById(wordHighlight);
+      if (el) el.classList.remove('reading');
+    }
+    wordHighlight = null;
+  }
+
+  function changePage(dir) {
+    const total = currentStory.pages.length;
+    if (dir > 0 && currentPage === total - 1) {
+      showComprehension();
+      return;
+    }
+    goToPage(currentPage + dir);
+  }
+
+  function goToPage(idx) {
+    const total = currentStory.pages.length;
+    if (idx < 0 || idx >= total) return;
+    currentPage = idx;
+    showPage();
+  }
+
+  function toggleAutoRead() {
+    if (isReading) { stopReading(); return; }
+    startAutoRead();
+  }
+
+  function startAutoRead() {
+    isReading = true;
+    document.getElementById('readAloudBtn').textContent = '⏹ Stop';
+    document.getElementById('readAloudBtn').style.background = '#FADBD8';
+    document.getElementById('readAloudBtn').style.color = '#C0392B';
+    readPageWithHighlight();
+  }
+
+  function readPageWithHighlight() {
+    if (!isReading || !currentStory) return;
+    const page = currentStory.pages[currentPage];
+    const words = page.text.split(' ');
+    const speed = parseInt(document.getElementById('speedSlider').value);
+    const msPerWord = Math.round(60000 / (speed * 3));
+
+    let i = 0;
+    function stepWord() {
+      if (!isReading) return;
+      clearHighlight();
+      if (i >= words.length) {
+        // Auto-advance to next page
+        const total = currentStory.pages.length;
+        if (currentPage < total - 1) {
+          readTimeout = setTimeout(() => { changePage(1); if (isReading) readPageWithHighlight(); }, 800);
+        } else {
+          stopReading();
+          showComprehension();
+        }
+        return;
+      }
+      const el = document.getElementById('sw' + i);
+      if (el) { el.classList.add('reading'); wordHighlight = 'sw' + i; }
+      i++;
+      readTimeout = setTimeout(stepWord, msPerWord);
+    }
+
+    Speech.speakSentence(page.text);
+    stepWord();
+  }
+
+  function stopReading() {
+    isReading = false;
+    clearTimeout(readTimeout);
+    clearHighlight();
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    const btn = document.getElementById('readAloudBtn');
+    btn.textContent = '▶ Read Aloud';
+    btn.style.background = '#EEF1FF';
+    btn.style.color = '#667EEA';
+  }
+
+  function showComprehension() {
+    stopReading();
+    document.getElementById('compArea').classList.remove('hidden');
+    document.getElementById('compArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    const container = document.getElementById('compQuestions');
+    container.innerHTML = '';
+    compAnswers = {};
+
+    currentStory.questions.forEach((q, qi) => {
+      const div = document.createElement('div');
+      div.className = 'comp-q-item';
+      div.innerHTML = `
+        <h4>${qi + 1}. ${q.q}</h4>
+        <div class="comp-options" id="qopts${qi}">
+          ${q.choices.map(c => `
+            <button class="comp-opt" onclick="answerComp(${qi},'${c.replace(/'/g,"\\'")}','${q.answer.replace(/'/g,"\\'")}',this)">
+              ${c}
+            </button>`).join('')}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+
+    Speech.speak('Now answer the comprehension questions!');
+  }
+
+  function answerComp(qi, choice, answer, btn) {
+    if (compAnswers[qi] !== undefined) return;
+    compAnswers[qi] = choice;
+
+    const opts = document.querySelectorAll(`#qopts${qi} .comp-opt`);
+    opts.forEach(o => {
+      o.disabled = true;
+      if (o.textContent.trim() === answer) o.classList.add('correct');
+      else if (o === btn && choice !== answer) o.classList.add('wrong');
+    });
+
+    if (choice === answer) Speech.speakFeedback(true);
+    else Speech.speak(`The correct answer is: ${answer}`);
+
+    // Check if all answered
+    if (Object.keys(compAnswers).length === currentStory.questions.length) {
+      setTimeout(showCompResult, 800);
+    }
+  }
+
+  function showCompResult() {
+    const total = currentStory.questions.length;
+    const correct = currentStory.questions.filter((q, i) => compAnswers[i] === q.answer).length;
+    const pct = correct / total;
+    const stars = Progress.starsForScore(correct, total);
+
+    document.getElementById('compResult').classList.remove('hidden');
+    document.getElementById('compResult').innerHTML = `
+      <div class="comp-result">
+        <div style="font-size:3rem;margin-bottom:12px">${pct >= 0.8 ? '🏆' : pct >= 0.5 ? '🎉' : '💪'}</div>
+        <h3>${pct >= 0.8 ? 'Excellent Comprehension!' : pct >= 0.5 ? 'Good Job!' : 'Keep Reading!'}</h3>
+        <p style="font-size:1.8rem;font-weight:900;margin:12px 0">${correct}/${total} correct</p>
+        <div style="font-size:1.5rem;margin:8px 0">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+        <p>${pct >= 0.8 ? 'You understood the story beautifully!' : pct >= 0.5 ? 'Try re-reading for more details!' : 'Read the story again and look for clues!'}</p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap">
+          <button class="btn btn-white" onclick="loadStory(${GameData.stories.indexOf(currentStory)},document.querySelector('.story-select-card.active'))">📖 Read Again</button>
+          <a href="../index.html" class="btn btn-outline">🏠 Home</a>
+        </div>
+      </div>
+    `;
+    document.getElementById('compResult').scrollIntoView({ behavior: 'smooth' });
+    Speech.speak(`You got ${correct} out of ${total} questions correct! ${pct >= 0.8 ? 'Excellent work!' : 'Great effort!'}`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score: correct, stars });
+  }
+
+  init();
+</script>
+</body>
+</html>

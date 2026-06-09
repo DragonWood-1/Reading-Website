@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sight Word Flash | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .level-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+    .level-btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .level-btn.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+    .level-btn:hover:not(.active) { border-color: #667EEA; color: #667EEA; }
+
+    .flash-card-container { perspective: 600px; margin: 0 auto 24px; max-width: 400px; }
+    .flash-card {
+      width: 100%;
+      min-height: 220px;
+      background: white;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 32px;
+      user-select: none;
+      position: relative;
+    }
+    .flash-card:hover { transform: scale(1.02); }
+    .flash-card:active { transform: scale(0.98); }
+    .flash-word {
+      font-size: clamp(3rem, 12vw, 5rem);
+      font-weight: 900;
+      color: var(--text);
+      text-align: center;
+      line-height: 1;
+    }
+    .flash-tap-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+    .flash-card.know { border: 4px solid #27AE60; background: #F0FFF4; }
+    .flash-card.almost { border: 4px solid #F39C12; background: #FFFBF0; }
+    .flash-card.learning { border: 4px solid #E74C3C; background: #FFF5F5; }
+
+    .rating-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .rating-btn {
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .rating-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .rating-btn.r-learning { background: #FADBD8; color: #C0392B; }
+    .rating-btn.r-almost   { background: #FEF9E7; color: #CA8A04; }
+    .rating-btn.r-know     { background: #D5F5E3; color: #1E8449; }
+
+    .progress-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-box .num { font-size: 1.8rem; font-weight: 900; }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--text-light); }
+    .stat-box.learning .num { color: #E74C3C; }
+    .stat-box.almost   .num { color: #F39C12; }
+    .stat-box.know     .num { color: #27AE60; }
+
+    .card-counter { text-align: center; color: var(--text-light); font-size: 0.9rem; margin-bottom: 12px; }
+    .done-banner {
+      background: linear-gradient(135deg, #27AE60, #2ECC71);
+      color: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>👀 Sight Word Flash</h2>
+    <p>Look at each word, hear it, then rate yourself!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">⭐ Known: <span id="knownCount">0</span></span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="level-selector">
+    <button class="level-btn active" data-level="preprimer" onclick="setLevel(this,'preprimer')">Pre-Primer</button>
+    <button class="level-btn" data-level="primer" onclick="setLevel(this,'primer')">Primer</button>
+    <button class="level-btn" data-level="grade1" onclick="setLevel(this,'grade1')">Grade 1</button>
+    <button class="level-btn" data-level="grade2" onclick="setLevel(this,'grade2')">Grade 2</button>
+  </div>
+
+  <div class="progress-stats">
+    <div class="stat-box learning">
+      <div class="num" id="statLearning">0</div>
+      <div class="lbl">Still Learning</div>
+    </div>
+    <div class="stat-box almost">
+      <div class="num" id="statAlmost">0</div>
+      <div class="lbl">Almost</div>
+    </div>
+    <div class="stat-box know">
+      <div class="num" id="statKnow">0</div>
+      <div class="lbl">Got It!</div>
+    </div>
+  </div>
+
+  <div id="flashArea">
+    <div class="card-counter" id="cardCounter">Card 1 of 40</div>
+
+    <div class="flash-card-container">
+      <div class="flash-card" id="flashCard" onclick="speakCurrentWord()">
+        <div class="flash-word" id="flashWord">the</div>
+        <div class="flash-tap-hint">🔊 Tap to hear</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:16px">
+      <button class="btn" style="background:#EEF1FF;color:#667EEA;font-size:0.9rem" onclick="speakCurrentWord()">🔊 Hear Word</button>
+    </div>
+
+    <p style="text-align:center;color:var(--text-light);font-size:0.92rem;margin-bottom:12px">How well do you know this word?</p>
+
+    <div class="rating-buttons">
+      <button class="rating-btn r-learning" onclick="rateCard('learning')">😅 Still Learning</button>
+      <button class="rating-btn r-almost"   onclick="rateCard('almost')">🤔 Almost!</button>
+      <button class="rating-btn r-know"     onclick="rateCard('know')">✅ Got It!</button>
+    </div>
+
+    <div class="progress-bar" style="margin-bottom:8px">
+      <div class="progress-fill" id="deckProgress" style="width:0%"></div>
+    </div>
+    <p style="text-align:center;font-size:0.82rem;color:var(--text-light)" id="deckMsg"></p>
+  </div>
+
+  <div id="doneArea" class="hidden">
+    <div class="done-banner">
+      <div style="font-size:4rem;margin-bottom:12px">🎉</div>
+      <h2 style="color:white">Deck Complete!</h2>
+      <p style="opacity:0.9;margin-top:8px" id="doneSummary">You rated all the words!</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-white" onclick="reviewWeak()">🔁 Review "Still Learning"</button>
+        <button class="btn btn-outline" onclick="startDeck()">🔄 Redo Full Deck</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'sight-word-flash';
+  let deck = [];
+  let currentIdx = 0;
+  let ratings = {};
+  let currentLevel = 'preprimer';
+
+  function setLevel(btn, level) {
+    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLevel = level;
+    startDeck();
+  }
+
+  function startDeck() {
+    deck = [...(GameData.sightWords[currentLevel] || [])];
+    currentIdx = 0;
+    ratings = {};
+    deck.forEach(w => { ratings[w] = 'unrated'; });
+    document.getElementById('flashArea').classList.remove('hidden');
+    document.getElementById('doneArea').classList.add('hidden');
+    showCard();
+    updateStats();
+  }
+
+  function showCard() {
+    const word = deck[currentIdx];
+    document.getElementById('flashWord').textContent = word;
+    document.getElementById('flashCard').className = 'flash-card';
+    document.getElementById('cardCounter').textContent = `Card ${currentIdx + 1} of ${deck.length}`;
+    document.getElementById('deckProgress').style.width = (currentIdx / deck.length * 100) + '%';
+    document.getElementById('deckMsg').textContent = `${currentIdx} of ${deck.length} rated`;
+    setTimeout(() => Speech.speakWord(word), 300);
+  }
+
+  function speakCurrentWord() {
+    Speech.speakWord(deck[currentIdx]);
+  }
+
+  function rateCard(rating) {
+    const word = deck[currentIdx];
+    ratings[word] = rating;
+
+    // Visual feedback on card
+    document.getElementById('flashCard').className = `flash-card ${rating}`;
+    if (rating === 'know') {
+      Progress.addExplored(GAME_ID, word);
+      document.getElementById('knownCount').textContent = Object.values(ratings).filter(r => r === 'know').length;
+    }
+
+    updateStats();
+    setTimeout(() => {
+      currentIdx++;
+      if (currentIdx >= deck.length) showDone();
+      else showCard();
+    }, 400);
+  }
+
+  function updateStats() {
+    const counts = { learning: 0, almost: 0, know: 0 };
+    Object.values(ratings).forEach(r => { if (r !== 'unrated') counts[r]++; });
+    document.getElementById('statLearning').textContent = counts.learning;
+    document.getElementById('statAlmost').textContent   = counts.almost;
+    document.getElementById('statKnow').textContent     = counts.know;
+  }
+
+  function showDone() {
+    document.getElementById('flashArea').classList.add('hidden');
+    document.getElementById('doneArea').classList.remove('hidden');
+    const total = deck.length;
+    const know = Object.values(ratings).filter(r => r === 'know').length;
+    const almost = Object.values(ratings).filter(r => r === 'almost').length;
+    document.getElementById('doneSummary').textContent =
+      `You know ${know} words, almost know ${almost}, and are still learning ${total - know - almost}!`;
+    Speech.speak(`Great job! You know ${know} out of ${total} words!`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score: know, stars: Progress.starsForScore(know, total) });
+  }
+
+  function reviewWeak() {
+    const weak = Object.entries(ratings)
+      .filter(([,r]) => r === 'learning' || r === 'almost')
+      .map(([w]) => w);
+    if (weak.length === 0) {
+      Speech.speak('You know all the words! Fantastic!');
+      return;
+    }
+    deck = weak;
+    currentIdx = 0;
+    ratings = {};
+    deck.forEach(w => { ratings[w] = 'unrated'; });
+    document.getElementById('flashArea').classList.remove('hidden');
+    document.getElementById('doneArea').classList.add('hidden');
+    showCard();
+    updateStats();
+  }
+
+  startDeck();
+</script>
+</body>
+</html>
