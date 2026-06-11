@@ -211,6 +211,7 @@
 <script src="../js/speech.js"></script>
 <script src="../js/progress.js"></script>
 <script src="../js/data.js"></script>
+<script src="../js/stories-bank.js"></script>
 <script>
   const GAME_ID = 'story-reader';
   let currentStory = null;
@@ -228,7 +229,8 @@
     return [
       ...GameData.stories,
       ...(GameData.moreFairyTales || []),
-      ...(GameData.classicStories || [])
+      ...(GameData.classicStories || []),
+      ...(window.StoriesBank || [])
     ];
   }
 
