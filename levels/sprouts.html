@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprouts — Ages 0–3 | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .level-hero { background: linear-gradient(135deg, #27AE60, #2ECC71, #52D68A); color: white; padding: 70px 20px 90px; text-align: center; }
+    .level-hero .badge { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 50px; display: inline-block; padding: 6px 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; }
+    .tip-card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border-left: 4px solid var(--sprouts); }
+    .tip-icon { font-size: 2rem; margin-bottom: 10px; }
+    .tip-card h4 { margin-bottom: 8px; color: var(--sprouts-dark); }
+    .tip-card p { font-size: 0.9rem; color: var(--text-light); }
+    .games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .level-game-card { background: white; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: all 0.2s; display: block; }
+    .level-game-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .lg-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .alphabet-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .ap-letter { width: 46px; height: 46px; background: var(--sprouts-light); color: var(--sprouts-dark); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; cursor: pointer; transition: all 0.15s; }
+    .ap-letter:hover { background: var(--sprouts); color: white; transform: scale(1.1); }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">📚 PhonicsWorld</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="level-hero">
+  <span class="badge">🌱 LEVEL 1 · AGES 0–3</span>
+  <div style="font-size:5rem;margin:16px 0;animation:float 3s ease-in-out infinite;display:inline-block">🌱</div>
+  <h1>Welcome, Sprouts!</h1>
+  <p style="font-size:1.2rem;opacity:0.9;max-width:500px;margin:16px auto">Time to explore letters and sounds! Every journey starts with A-B-C.</p>
+  <a href="../games/alphabet-explorer.html" class="btn btn-white btn-large" style="margin-top:28px">🔤 Start Alphabet Explorer</a>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎮 Your Games</h2>
+      <p>Perfect activities for little learners ages 0–3</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="games-row">
+      <a href="../games/alphabet-explorer.html" class="level-game-card">
+        <div class="lg-icon">🔤</div>
+        <h3>Alphabet Explorer</h3>
+        <p style="color:var(--text-light);margin-top:8px">Tap each of the 26 letters to hear its name, phonics sound, and a fun picture word. Explore the whole alphabet!</p>
+        <span class="btn btn-success" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/sound-match.html" class="level-game-card">
+        <div class="lg-icon">🔊</div>
+        <h3>Sound Match</h3>
+        <p style="color:var(--text-light);margin-top:8px">Look at a picture, then choose which letter the word starts with. Great for early phonics awareness!</p>
+        <span class="btn btn-success" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>The Alphabet</h2>
+      <p>Tap any letter to hear it!</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="alphabet-preview" id="alphaPreview"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>💡 Tips for Parents</h2>
+      <p>How to make the most of PhonicsWorld with your little one</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🗣️</div>
+        <h4>Say It Together</h4>
+        <p>When the app speaks a letter, repeat it out loud with your child. Hearing the sound from YOU matters just as much as from the screen.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🖐️</div>
+        <h4>Touch & Explore</h4>
+        <p>Let your child tap the letters freely before drilling. At this age, exploration beats pressure — let curiosity lead!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📚</div>
+        <h4>Connect to Real Books</h4>
+        <p>After exploring "A is for Apple," grab an apple! The more you link screen learning to the real world, the better.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏱️</div>
+        <h4>Short Sessions Win</h4>
+        <p>5–10 minutes a day is ideal for under-3s. End on a success to keep enthusiasm high for next time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>📚 PhonicsWorld · <a href="../index.html">Home</a></p>
+</footer>
+
+<script src="../js/speech.js"></script>
+<script>
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const container = document.getElementById('alphaPreview');
+  letters.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'ap-letter';
+    btn.textContent = l;
+    btn.addEventListener('click', () => {
+      Speech.speakLetterName(l);
+    });
+    container.appendChild(btn);
+  });
+</script>
+</body>
+</html>

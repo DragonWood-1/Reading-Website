@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Reader | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .speed-stage {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 32px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flash-word-display {
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-weight: 900;
+      color: var(--text);
+      transition: opacity 0.15s;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flash-word-display.fading { opacity: 0; }
+    .wpm-display {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 700;
+      position: absolute;
+      top: 14px;
+      right: 18px;
+    }
+    .progress-ring {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .speed-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .wpm-slider-wrap { display: flex; align-items: center; gap: 10px; background: white; border-radius: 50px; padding: 8px 16px; box-shadow: var(--shadow); font-size: 0.88rem; font-weight: 700; }
+    .wpm-slider { width: 100px; cursor: pointer; }
+    .word-counter-bar { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+    .wc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: background 0.2s; }
+    .wc-dot.read { background: #667EEA; }
+    .passage-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .passage-card {
+      background: white;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      cursor: pointer;
+      border: 3px solid var(--border);
+      transition: all 0.2s;
+    }
+    .passage-card:hover { border-color: #667EEA; transform: translateY(-2px); }
+    .passage-card.active { border-color: #667EEA; background: #EEF1FF; }
+    .passage-card h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .passage-card p { font-size: 0.8rem; color: var(--text-light); }
+    .passage-level { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 50px; margin-top: 8px; display: inline-block; }
+    .done-screen { text-align: center; padding: 40px; background: white; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+    .wpm-score { font-size: 3rem; font-weight: 900; color: #667EEA; margin: 8px 0; }
+  </style>
+</head>
+<body class="game-page">
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area"><h2>⚡ Speed Reader</h2><p>Words flash one at a time — read them as fast as you can!</p></div>
+  <div class="game-score-area"><span class="score-badge">⚡ <span id="currentWpm">60</span> WPM</span></div>
+</div>
+<div class="game-zone">
+  <div class="passage-selector" id="passageSelector"></div>
+  <div class="speed-controls">
+    <div class="wpm-slider-wrap">
+      🐢 <input type="range" class="wpm-slider" id="wpmSlider" min="30" max="300" value="60">🐇
+      <span id="wpmLabel">60 WPM</span>
+    </div>
+    <button class="btn btn-primary" id="startBtn" onclick="startReading()">▶ Start</button>
+    <button class="btn" style="background:#FADBD8;color:#C0392B" onclick="stopReading()">⏹ Stop</button>
+    <button class="btn" style="background:var(--bg);color:var(--text)" onclick="resetReader()">↺ Reset</button>
+  </div>
+  <div class="word-counter-bar" id="wordCounterBar"></div>
+  <div class="speed-stage" id="speedStage">
+    <div class="wpm-display" id="wpmDisplay">60 WPM</div>
+    <div class="progress-ring" id="wordNum">0/0</div>
+    <div class="flash-word-display" id="flashDisplay">Pick a passage above, then press Start!</div>
+  </div>
+  <div id="doneArea" class="hidden">
+    <div class="done-screen">
+      <div style="font-size:4rem;margin-bottom:12px">⚡</div>
+      <h2>Reading Complete!</h2>
+      <div class="wpm-score" id="finalWpm">60 WPM</div>
+      <p style="color:var(--text-light);margin-bottom:20px">Words per minute — great for fluency!</p>
+      <div class="stars" id="doneStars">⭐⭐⭐</div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="document.getElementById('doneArea').classList.add('hidden');resetReader()">🔄 Try Again Faster</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'speed-reader';
+  const PASSAGES = [
+    { title:'Simple Words', level:'sprouts', color:'#27AE60', text:'a I go to and the big red run see look jump play help it is in up we me my on at by as' },
+    { title:'CVC Words', level:'seedlings', color:'#2980B9', text:'cat dog hat bat mat rat sat pat fan man can pan ran tan bin fin pin tin win bug cup pup mop hop top dot hot lot' },
+    { title:'Sam the Cat', level:'seedlings', color:'#2980B9', text:'Sam has a cat the cat is big the big cat can sit the big cat can nap Sam can pat the cat the cat is glad' },
+    { title:'Jack and Jill', level:'seedlings', color:'#2980B9', text:'Jack and Jill went up the hill to fetch a pail of water Jack fell down and broke his crown and Jill came tumbling after' },
+    { title:'Shell on the Beach', level:'readers', color:'#8E44AD', text:'A pink shell sat on the soft white beach the waves splashed near it Chip ran along the shore he loved to find things the ocean left behind look at this shell he held it up it shone pink and white in the sun' },
+    { title:'Sight Words 1', level:'readers', color:'#8E44AD', text:'after again always around because before best both call cold does fast first found gave goes green just know let live made many once open over pull right sing stop tell their these those upon use very wash which why wish work would write your' },
+    { title:'Tortoise and Hare', level:'champions', color:'#E67E22', text:'A hare and a tortoise lived in the same forest the hare was very fast and always bragged about it no one is faster than me he boasted I challenge you to a race said the tortoise calmly the hare shot off at lightning speed the tortoise walked slowly one plodding step at a time slow and steady wins the race smiled the tortoise' },
+    { title:'Advanced Words', level:'champions', color:'#E67E22', text:'celebration adventure fascinating unbelievable magnificent remarkable extraordinary congratulations championship vocabulary encyclopedia representative imagination constellation communication multiplication investigation appreciation' }
+  ];
+  let selectedPassage=null, words=[], wIdx=0, timer=null, running=false, startTime=null;
+  function buildSelector(){
+    const sel=document.getElementById('passageSelector');
+    sel.innerHTML='';
+    PASSAGES.forEach((p,i)=>{
+      const card=document.createElement('div');
+      card.className='passage-card';
+      card.innerHTML=`<h4>${p.title}</h4><p>${p.text.split(' ').length} words</p><span class="passage-level" style="background:${p.color}22;color:${p.color}">${p.level}</span>`;
+      card.addEventListener('click',()=>selectPassage(i,card));
+      sel.appendChild(card);
+    });
+  }
+  function selectPassage(i,card){
+    document.querySelectorAll('.passage-card').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    selectedPassage=PASSAGES[i];
+    words=selectedPassage.text.split(' ').filter(w=>w.trim());
+    wIdx=0; running=false;
+    clearInterval(timer);
+    buildCounterBar();
+    document.getElementById('flashDisplay').textContent=words[0]||'';
+    document.getElementById('flashDisplay').classList.remove('fading');
+    document.getElementById('wordNum').textContent=`1/${words.length}`;
+    document.getElementById('doneArea').classList.add('hidden');
+  }
+  function buildCounterBar(){
+    const bar=document.getElementById('wordCounterBar');
+    bar.innerHTML='';
+    words.forEach((_,i)=>{
+      const d=document.createElement('div');
+      d.className='wc-dot';
+      d.id='wcdot'+i;
+      bar.appendChild(d);
+    });
+  }
+  function startReading(){
+    if(!selectedPassage){Speech.speak('Please pick a passage first!');return;}
+    if(running) return;
+    running=true; startTime=Date.now();
+    const wpm=parseInt(document.getElementById('wpmSlider').value);
+    const ms=Math.round(60000/wpm);
+    function flash(){
+      if(!running||wIdx>=words.length){finishReading();return;}
+      const disp=document.getElementById('flashDisplay');
+      disp.classList.add('fading');
+      setTimeout(()=>{
+        disp.textContent=words[wIdx];
+        disp.classList.remove('fading');
+        document.getElementById('wordNum').textContent=`${wIdx+1}/${words.length}`;
+        document.getElementById('wpmDisplay').textContent=wpm+' WPM';
+        document.getElementById('currentWpm').textContent=wpm;
+        const dot=document.getElementById('wcdot'+wIdx);
+        if(dot) dot.classList.add('read');
+        wIdx++;
+        timer=setTimeout(flash,ms);
+      },80);
+    }
+    flash();
+  }
+  function stopReading(){ running=false; clearTimeout(timer); }
+  function resetReader(){ stopReading(); if(selectedPassage){wIdx=0;buildCounterBar();document.getElementById('flashDisplay').textContent=words[0]||'Pick a passage above, then press Start!';document.getElementById('wordNum').textContent=`1/${words.length}`;} }
+  function finishReading(){
+    running=false;
+    const elapsed=(Date.now()-startTime)/1000/60;
+    const actualWpm=Math.round(words.length/elapsed);
+    document.getElementById('finalWpm').textContent=actualWpm+' WPM';
+    document.getElementById('currentWpm').textContent=actualWpm;
+    const stars=actualWpm>=150?3:actualWpm>=80?2:1;
+    document.getElementById('doneStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+    document.getElementById('doneArea').classList.remove('hidden');
+    Speech.speak(`Great job! You read at ${actualWpm} words per minute!`,{pitch:1.1});
+    Progress.saveGame(GAME_ID,{score:actualWpm,stars});
+  }
+  document.getElementById('wpmSlider').addEventListener('input',e=>{
+    document.getElementById('wpmLabel').textContent=e.target.value+' WPM';
+    document.getElementById('currentWpm').textContent=e.target.value;
+    document.getElementById('wpmDisplay').textContent=e.target.value+' WPM';
+  });
+  buildSelector();
+</script>
+</body>
+</html>

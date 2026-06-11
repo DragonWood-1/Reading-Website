@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Bingo | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .bingo-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+    .bingo-card-wrap { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-lg); }
+    .bingo-header { display: flex; gap: 4px; margin-bottom: 8px; }
+    .bingo-letter {
+      flex: 1; text-align: center;
+      font-size: 1.6rem; font-weight: 900;
+      padding: 10px 0;
+      border-radius: 10px;
+      color: white;
+    }
+    .bl-b { background: #E74C3C; }
+    .bl-i { background: #E67E22; }
+    .bl-n { background: #27AE60; }
+    .bl-g { background: #2980B9; }
+    .bl-o { background: #8E44AD; }
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .bingo-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.65rem, 1.8vw, 0.88rem);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      padding: 4px;
+      line-height: 1.2;
+    }
+    .bingo-cell:hover { border-color: #667EEA; background: #EEF1FF; }
+    .bingo-cell.called { background: #667EEA; color: white; border-color: transparent; }
+    .bingo-cell.free { background: linear-gradient(135deg, #F1C40F, #E67E22); color: white; border-color: transparent; cursor: default; font-size: 1rem; }
+    .bingo-cell.bingo-win { background: linear-gradient(135deg, #27AE60, #2ECC71); color: white; border-color: transparent; animation: pulse 0.5s infinite; }
+    .caller-area { background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-lg); position: sticky; top: 80px; }
+    .caller-word {
+      font-size: 2rem; font-weight: 900; text-align: center;
+      padding: 20px; background: linear-gradient(135deg, #667EEA, #764BA2);
+      color: white; border-radius: var(--radius-sm); margin: 12px 0;
+      min-height: 80px; display: flex; align-items: center; justify-content: center;
+    }
+    .called-list { max-height: 200px; overflow-y: auto; }
+    .called-badge {
+      display: inline-block; background: var(--bg); border-radius: 6px;
+      padding: 3px 8px; font-size: 0.75rem; font-weight: 700;
+      margin: 2px; color: var(--text-light);
+    }
+    .bingo-shout {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 300; text-align: center; animation: pop 0.4s ease;
+    }
+    .bingo-shout h1 { font-size: 5rem; color: #667EEA; margin: 16px 0; }
+    .level-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; justify-content: center; }
+    .lt-btn { padding: 8px 18px; border-radius: 50px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 0.85rem; font-weight: 700; transition: all 0.2s; }
+    .lt-btn.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+    @media(max-width:700px) { .bingo-layout { grid-template-columns: 1fr; } .caller-area { position: static; } }
+  </style>
+</head>
+<body class="game-page">
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area"><h2>🎰 Word Bingo</h2><p>Listen for your words — tap them when called! First to BINGO wins!</p></div>
+  <div class="game-score-area"><span class="score-badge">Called: <span id="calledCount">0</span></span></div>
+</div>
+<div class="game-zone">
+  <div class="level-tabs">
+    <button class="lt-btn active" onclick="setPool(this,'preprimer')">Pre-Primer</button>
+    <button class="lt-btn" onclick="setPool(this,'primer')">Primer</button>
+    <button class="lt-btn" onclick="setPool(this,'grade1')">Grade 1</button>
+    <button class="lt-btn" onclick="setPool(this,'grade2')">Grade 2</button>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:20px">
+    <button class="btn btn-primary" onclick="newCard()">🔀 New Card</button>
+    <button class="btn" style="background:#D5F5E3;color:#1E8449" id="callBtn" onclick="callWord()">📢 Call Next Word</button>
+    <button class="btn" style="background:#FEF9E7;color:#CA8A04" onclick="autoCall()">⚡ Auto Call</button>
+    <button class="btn" style="background:var(--bg);color:var(--text)" onclick="stopAuto()">⏹ Stop</button>
+  </div>
+  <div class="bingo-layout">
+    <div class="bingo-card-wrap">
+      <div class="bingo-header">
+        <div class="bingo-letter bl-b">B</div>
+        <div class="bingo-letter bl-i">I</div>
+        <div class="bingo-letter bl-n">N</div>
+        <div class="bingo-letter bl-g">G</div>
+        <div class="bingo-letter bl-o">O</div>
+      </div>
+      <div class="bingo-grid" id="bingoGrid"></div>
+    </div>
+    <div class="caller-area">
+      <h4 style="text-align:center;margin-bottom:8px">Current Word</h4>
+      <div class="caller-word" id="callerWord">Ready!</div>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="callWord()">📢 Call Next</button>
+      <h4 style="margin-bottom:8px;font-size:0.85rem;color:var(--text-light)">Called Words (<span id="calledNum">0</span>)</h4>
+      <div class="called-list" id="calledList"></div>
+    </div>
+  </div>
+  <div id="bingoOverlay" class="hidden"></div>
+</div>
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'word-bingo';
+  let pool = [], card = [], calledWords = [], autoTimer = null, currentPool = 'preprimer';
+
+  function shuffle(a) { return [...a].sort(() => Math.random()-0.5); }
+
+  function setPool(btn, level) {
+    document.querySelectorAll('.lt-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPool = level;
+    newCard();
+  }
+
+  function newCard() {
+    stopAuto();
+    pool = shuffle(GameData.sightWords[currentPool] || GameData.sightWords.preprimer);
+    calledWords = [];
+    document.getElementById('calledList').innerHTML = '';
+    document.getElementById('calledCount').textContent = 0;
+    document.getElementById('calledNum').textContent = 0;
+    document.getElementById('callerWord').textContent = 'Ready!';
+
+    const words = shuffle([...pool]).slice(0, 24);
+    words.splice(12, 0, '★');  // FREE space in middle
+    card = words;
+    renderCard();
+  }
+
+  function renderCard() {
+    const grid = document.getElementById('bingoGrid');
+    grid.innerHTML = '';
+    card.forEach((word, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'bingo-cell' + (word === '★' ? ' free' : '');
+      cell.textContent = word;
+      cell.id = 'bc_' + i;
+      if (word !== '★') cell.addEventListener('click', () => markCell(i, word));
+      grid.appendChild(cell);
+    });
+  }
+
+  function callWord() {
+    const remaining = pool.filter(w => !calledWords.includes(w) && card.includes(w));
+    if (remaining.length === 0) { Speech.speak('All words have been called!'); return; }
+    const word = remaining[Math.floor(Math.random() * remaining.length)];
+    calledWords.push(word);
+    document.getElementById('callerWord').textContent = word;
+    document.getElementById('calledCount').textContent = calledWords.length;
+    document.getElementById('calledNum').textContent = calledWords.length;
+    const badge = document.createElement('span');
+    badge.className = 'called-badge';
+    badge.textContent = word;
+    document.getElementById('calledList').prepend(badge);
+    Speech.speakWord(word);
+    // Auto-highlight if it's on the card
+    card.forEach((w, i) => {
+      if (w === word) document.getElementById('bc_' + i)?.classList.add('called');
+    });
+  }
+
+  function markCell(i, word) {
+    if (!calledWords.includes(word)) {
+      Speech.speak('That word hasn\'t been called yet!');
+      return;
+    }
+    const cell = document.getElementById('bc_' + i);
+    if (!cell) return;
+    cell.classList.toggle('called');
+    checkBingo();
+  }
+
+  function checkBingo() {
+    const rows = [], cols = [], diag1 = [], diag2 = [];
+    for (let r = 0; r < 5; r++) {
+      rows.push([r*5,r*5+1,r*5+2,r*5+3,r*5+4]);
+      cols.push([r,r+5,r+10,r+15,r+20]);
+    }
+    diag1.push([0,6,12,18,24]); diag2.push([4,8,12,16,20]);
+    const lines = [...rows,...cols,...diag1,...diag2];
+    for (const line of lines) {
+      if (line.every(i => {
+        const cell = document.getElementById('bc_'+i);
+        return cell && (cell.classList.contains('called') || cell.classList.contains('free'));
+      })) {
+        line.forEach(i => document.getElementById('bc_'+i)?.classList.add('bingo-win'));
+        showBingo();
+        return;
+      }
+    }
+  }
+
+  function showBingo() {
+    Speech.speak('BINGO! You win! Fantastic!', { pitch: 1.4, rate: 0.9 });
+    const div = document.createElement('div');
+    div.className = 'bingo-shout';
+    div.innerHTML = `
+      <div style="font-size:6rem">🎰</div>
+      <h1>BINGO!</h1>
+      <div style="font-size:1.4rem;color:var(--text-light);margin-bottom:28px">Amazing! You got BINGO!</div>
+      <div style="font-size:2rem;margin-bottom:20px">⭐⭐⭐</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-primary" onclick="document.querySelector('.bingo-shout').remove();newCard()">🔀 New Card</button>
+        <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+      </div>`;
+    document.body.appendChild(div);
+    stopAuto();
+    Progress.saveGame(GAME_ID, { score: 1, stars: 3 });
+  }
+
+  let autoRunning = false;
+  function autoCall() {
+    if (autoRunning) return;
+    autoRunning = true;
+    function step() {
+      const remaining = pool.filter(w => !calledWords.includes(w) && card.includes(w));
+      if (remaining.length === 0) { stopAuto(); return; }
+      callWord();
+      autoTimer = setTimeout(step, 3500);
+    }
+    step();
+  }
+  function stopAuto() { autoRunning = false; clearTimeout(autoTimer); }
+
+  newCard();
+</script>
+</body>
+</html>

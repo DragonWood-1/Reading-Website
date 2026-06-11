@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhonicsWorld — Learn to Read!</title>
+  <meta name="description" content="A fun, interactive reading website for children ages 0–12. Systematic phonics, sight words, stories, and 7 exciting games!">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hero { padding: 90px 20px 110px; }
+    .hero-emoji-row { font-size: 2.5rem; margin-bottom: 20px; animation: float 4s ease-in-out infinite; display: inline-block; }
+    .stats-bar {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+      background: rgba(255,255,255,0.15); border-radius: 16px;
+      padding: 20px 30px; margin-top: 40px; backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .stat-lbl { font-size: 0.8rem; opacity: 0.85; letter-spacing: 0.5px; }
+    .how-it-works { background: white; }
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; margin-top: 36px;
+    }
+    .feature-item {
+      padding: 24px; background: var(--bg);
+      border-radius: var(--radius); text-align: center;
+    }
+    .feature-item .fi { font-size: 2.4rem; margin-bottom: 12px; }
+    .feature-item h4 { margin-bottom: 8px; }
+    .feature-item p { font-size: 0.9rem; color: var(--text-light); }
+    .progress-section { background: white; padding: 50px 0; }
+    .progress-section .section-header { margin-bottom: 30px; }
+    .games-section { padding: 60px 0; }
+    .tag-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0 0; }
+    .tag {
+      padding: 6px 14px; border-radius: 50px;
+      font-size: 0.82rem; font-weight: 700;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+    }
+    .methods-section { padding: 60px 0; }
+    .method-card {
+      background: white; border-radius: var(--radius);
+      padding: 28px; box-shadow: var(--shadow);
+      border-left: 5px solid #667EEA;
+    }
+    .method-card.kumon  { border-left-color: #E67E22; }
+    .method-card.hooked { border-left-color: #27AE60; }
+    .method-card.speech { border-left-color: #9B59B6; }
+    .method-icon { font-size: 2rem; margin-bottom: 12px; }
+    .method-card h4 { font-size: 1.1rem; margin-bottom: 8px; }
+    .method-card p { color: var(--text-light); font-size: 0.92rem; }
+    .methods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">📚 PhonicsWorld</a>
+    <ul class="nav-links">
+      <li><a href="#levels">Levels</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#methods">How It Works</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✨ AGES 0–12 · SYSTEMATIC PHONICS</div>
+    <div class="hero-emoji-row">📖</div>
+    <h1>Learn to Read<br>the Fun Way!</h1>
+    <p class="hero-subtitle">Systematic phonics, sight words, blending games, and illustrated stories — all in one magical place!</p>
+    <div class="hero-btns">
+      <a href="#levels" class="btn btn-white btn-large">🌱 Pick Your Level</a>
+      <a href="#games" class="btn btn-outline btn-large">🎮 Play Games</a>
+    </div>
+    <div class="tag-row">
+      <span class="tag">🔊 Sound-First Phonics</span>
+      <span class="tag">🎮 16 Interactive Games</span>
+      <span class="tag">📖 150+ Stories &amp; Rhymes</span>
+      <span class="tag">⭐ Progress Tracking</span>
+    </div>
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <div class="stat-num" id="statLetters">26</div>
+        <div class="stat-lbl">Letters to Learn</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-lbl">Sight Words</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">16</div>
+        <div class="stat-lbl">Fun Games</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-lbl">Stories &amp; Rhymes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section class="section" id="levels">
+  <div class="container">
+    <div class="section-header">
+      <h2>Choose Your Level</h2>
+      <p>Every child learns at their own pace. Pick the level that fits your reader!</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="levels-grid">
+
+      <a href="levels/sprouts.html" class="level-card sprouts">
+        <div class="level-icon">🌱</div>
+        <span class="level-age">Ages 0–3</span>
+        <h3>Sprouts</h3>
+        <p>Discover the alphabet! Learn letter names, meet picture words, and build first awareness of sounds and reading.</p>
+        <div class="level-topics">
+          <span class="level-topic">Alphabet awareness</span>
+          <span class="level-topic">Letter names</span>
+          <span class="level-topic">First words</span>
+        </div>
+      </a>
+
+      <a href="levels/seedlings.html" class="level-card seedlings">
+        <div class="level-icon">🌿</div>
+        <span class="level-age">Ages 4–6</span>
+        <h3>Seedlings</h3>
+        <p>Start blending sounds! Learn letter sounds, build CVC words, and tackle your first 40 sight words.</p>
+        <div class="level-topics">
+          <span class="level-topic">Letter sounds</span>
+          <span class="level-topic">CVC blending</span>
+          <span class="level-topic">Sight words</span>
+        </div>
+      </a>
+
+      <a href="levels/readers.html" class="level-card readers">
+        <div class="level-icon">📖</div>
+        <span class="level-age">Ages 7–9</span>
+        <h3>Readers</h3>
+        <p>Tackle blends, digraphs, and word families. Read short stories with comprehension questions!</p>
+        <div class="level-topics">
+          <span class="level-topic">Consonant blends</span>
+          <span class="level-topic">Digraphs</span>
+          <span class="level-topic">Word families</span>
+          <span class="level-topic">Stories</span>
+        </div>
+      </a>
+
+      <a href="levels/champions.html" class="level-card champions">
+        <div class="level-icon">🏆</div>
+        <span class="level-age">Ages 10–12</span>
+        <h3>Champions</h3>
+        <p>Master long vowels, syllables, prefixes and suffixes. Read complex stories and answer deeper questions!</p>
+        <div class="level-topics">
+          <span class="level-topic">Long vowels</span>
+          <span class="level-topic">Syllables</span>
+          <span class="level-topic">Prefixes</span>
+          <span class="level-topic">Suffixes</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="section games-section" id="games" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎮 16 Interactive Games</h2>
+      <p>Every game uses your voice, gives instant feedback, and tracks your progress!</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="games-grid">
+
+      <a href="games/alphabet-explorer.html" class="game-card">
+        <div class="game-icon gi-alphabet">🔤</div>
+        <h4>Alphabet Explorer</h4>
+        <p>Tap all 26 letters to hear the name, sound & picture word</p>
+        <span class="game-level-tag" style="background:#FFE9E9;color:#C0392B;">🌱 Sprouts</span>
+      </a>
+
+      <a href="games/sound-match.html" class="game-card">
+        <div class="game-icon gi-sound">🔊</div>
+        <h4>Sound Match</h4>
+        <p>See a picture, pick the correct starting letter sound</p>
+        <span class="game-level-tag" style="background:#E9F4FF;color:#1F618D;">🌿 Seedlings</span>
+      </a>
+
+      <a href="games/word-blender.html" class="game-card">
+        <div class="game-icon gi-blend">🔗</div>
+        <h4>Word Blender</h4>
+        <p>Tap letter tiles and blend them into CVC words</p>
+        <span class="game-level-tag" style="background:#E9F4FF;color:#1F618D;">🌿 Seedlings</span>
+      </a>
+
+      <a href="games/sight-word-flash.html" class="game-card">
+        <div class="game-icon gi-sight">👀</div>
+        <h4>Sight Word Flash</h4>
+        <p>Self-rated flash cards with "Still Learning / Got it!" tracking</p>
+        <span class="game-level-tag" style="background:#F5E9FF;color:#6C3483;">📖 Readers</span>
+      </a>
+
+      <a href="games/phonics-drill.html" class="game-card">
+        <div class="game-icon gi-drill">⚡</div>
+        <h4>Phonics Drill</h4>
+        <p>Kumon-style rapid Q&A with score tracking and stars</p>
+        <span class="game-level-tag" style="background:#F5E9FF;color:#6C3483;">📖 Readers</span>
+      </a>
+
+      <a href="games/word-families.html" class="game-card">
+        <div class="game-icon gi-family">👨‍👩‍👧</div>
+        <h4>Word Families</h4>
+        <p>Reveal rhyming word groups (-at, -an, -og, -in…)</p>
+        <span class="game-level-tag" style="background:#FFF3E9;color:#CA6F1E;">🏆 Champions</span>
+      </a>
+
+      <a href="games/story-reader.html" class="game-card">
+        <div class="game-icon gi-story">📖</div>
+        <h4>Story Reader</h4>
+        <p>8 illustrated stories with word-by-word read-aloud & questions</p>
+        <span class="game-level-tag" style="background:#FFF3E9;color:#CA6F1E;">🏆 Champions</span>
+      </a>
+
+      <a href="games/nursery-rhymes.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#FF6B6B,#FF8E53)">🎵</div>
+        <h4>Nursery Rhymes</h4>
+        <p>15 classic rhymes — Jack & Jill, Little Boy Blue, Twinkle Twinkle & more!</p>
+        <span class="game-level-tag" style="background:#FFE9E9;color:#C0392B;">🌱 All Ages</span>
+      </a>
+
+      <a href="games/rhyme-finder.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#43E97B,#38F9D7)">🎯</div>
+        <h4>Rhyme Finder</h4>
+        <p>Hear a word, find which choice rhymes with it — ear training for phonics!</p>
+        <span class="game-level-tag" style="background:#E9F4FF;color:#1F618D;">🌿 Seedlings</span>
+      </a>
+
+      <a href="games/missing-letter.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#667EEA,#764BA2)">🔠</div>
+        <h4>Missing Letter</h4>
+        <p>Fill in the blank! c_t → pick the missing vowel or consonant</p>
+        <span class="game-level-tag" style="background:#E9F4FF;color:#1F618D;">🌿 Seedlings</span>
+      </a>
+
+      <a href="games/memory-match.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#F093FB,#F5576C)">🃏</div>
+        <h4>Memory Match</h4>
+        <p>Flip cards to match words with their pictures — Easy, Medium & Hard!</p>
+        <span class="game-level-tag" style="background:#FFE9E9;color:#C0392B;">🌱 All Ages</span>
+      </a>
+
+      <a href="games/sentence-builder.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#4E54C8,#8F94FB)">✏️</div>
+        <h4>Sentence Builder</h4>
+        <p>Tap words in the right order to build sentences — from simple to complex!</p>
+        <span class="game-level-tag" style="background:#F5E9FF;color:#6C3483;">📖 Readers</span>
+      </a>
+
+      <a href="games/word-bingo.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#E74C3C,#F39C12)">🎰</div>
+        <h4>Word Bingo</h4>
+        <p>Classic 5×5 bingo with sight words — listen for your words &amp; shout BINGO!</p>
+        <span class="game-level-tag" style="background:#FFE9E9;color:#C0392B;">🌱 All Ages</span>
+      </a>
+
+      <a href="games/spell-it.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d)">🔡</div>
+        <h4>Spell It Out</h4>
+        <p>Hear a word, tap the letters on the keyboard to spell it! Easy → Hard</p>
+        <span class="game-level-tag" style="background:#E9F4FF;color:#1F618D;">🌿 Seedlings+</span>
+      </a>
+
+      <a href="games/syllable-clap.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#FA709A,#FEE140)">👏</div>
+        <h4>Syllable Clap</h4>
+        <p>Clap along and count syllables — from cat (1) to caterpillar (4)!</p>
+        <span class="game-level-tag" style="background:#F5E9FF;color:#6C3483;">📖 Readers</span>
+      </a>
+
+      <a href="games/speed-reader.html" class="game-card">
+        <div class="game-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200)">⚡</div>
+        <h4>Speed Reader</h4>
+        <p>Words flash one by one — adjust speed to build reading fluency!</p>
+        <span class="game-level-tag" style="background:#FFF3E9;color:#CA6F1E;">🏆 All Levels</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING METHODS -->
+<section class="section methods-section" id="methods">
+  <div class="container">
+    <div class="section-header">
+      <h2>📐 Teaching Methods Built In</h2>
+      <p>PhonicsWorld combines the best proven approaches for teaching children to read.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="methods-grid">
+
+      <div class="method-card">
+        <div class="method-icon">📊</div>
+        <h4>Systematic Phonics</h4>
+        <p>Every game follows the proven sequence: letters → blends → digraphs → vowel patterns → syllables. Nothing is left to chance.</p>
+      </div>
+
+      <div class="method-card hooked">
+        <div class="method-icon">🔗</div>
+        <h4>Hooked on Phonics Blending</h4>
+        <p>The Word Blender shows each letter sound separately (c + a + t), then slides them together — exactly as the Hooked on Phonics method teaches.</p>
+      </div>
+
+      <div class="method-card kumon">
+        <div class="method-icon">⚡</div>
+        <h4>Kumon-Style Drilling</h4>
+        <p>Phonics Drill presents rapid-fire Q&A with a progress bar, instant feedback, and a score summary — building automaticity through repetition.</p>
+      </div>
+
+      <div class="method-card speech">
+        <div class="method-icon">🔊</div>
+        <h4>Web Speech API Throughout</h4>
+        <p>Every letter, word, story sentence and result is spoken aloud. Children hear correct pronunciations at every step — no silent reading!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <h2>How PhonicsWorld Works</h2>
+      <p>Three simple steps to reading confidence</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step-icon">1️⃣</div>
+        <h4>Pick Your Level</h4>
+        <p>Choose Sprouts, Seedlings, Readers, or Champions based on your child's age and reading ability.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">2️⃣</div>
+        <h4>Play & Learn</h4>
+        <p>Seven games teach phonics through hearing, tapping, and building words — always with voice feedback.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">3️⃣</div>
+        <h4>Track Progress</h4>
+        <p>Every game saves your score and stars. Watch your letters explored and words learned grow!</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">4️⃣</div>
+        <h4>Read Stories!</h4>
+        <p>Graduate to the Story Reader — three illustrated tales read aloud with comprehension questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS SECTION -->
+<section class="progress-section" id="myProgress">
+  <div class="container">
+    <div class="section-header">
+      <h2>⭐ My Progress</h2>
+      <p>Your achievements are saved here in this browser.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="progress-grid">
+      <div class="progress-item">
+        <h4>Letters Explored</h4>
+        <div class="progress-number" id="pLetters">0</div>
+        <div class="progress-label">out of 26</div>
+        <div class="progress-bar mt-8">
+          <div class="progress-fill" id="pLettersBar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="progress-item">
+        <h4>Words Learned</h4>
+        <div class="progress-number" id="pWords">0</div>
+        <div class="progress-label">sight words &amp; CVC words</div>
+      </div>
+      <div class="progress-item">
+        <h4>Games Played</h4>
+        <div class="progress-number" id="pPlays">0</div>
+        <div class="progress-label">total sessions</div>
+      </div>
+      <div class="progress-item">
+        <h4>Stars Earned</h4>
+        <div class="progress-number" id="pStars">0</div>
+        <div class="progress-label">⭐ keep going!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>📚 PhonicsWorld — A free, open reading education tool for children ages 0–12.</p>
+  <p style="margin-top:8px;opacity:0.6;font-size:0.82rem;">Built with systematic phonics, Kumon-style drilling, and Web Speech API. No account required.</p>
+</footer>
+
+<script src="js/progress.js"></script>
+<script>
+  // Update progress stats on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const letters = Progress.getLettersExplored();
+    const words   = Progress.getWordsLearned();
+    const plays   = Progress.getTotalPlays();
+    const stars   = Progress.getTotalStars();
+
+    document.getElementById('pLetters').textContent    = letters;
+    document.getElementById('pLettersBar').style.width = (letters / 26 * 100) + '%';
+    document.getElementById('pWords').textContent  = words;
+    document.getElementById('pPlays').textContent  = plays;
+    document.getElementById('pStars').textContent  = stars;
+  });
+</script>
+</body>
+</html>

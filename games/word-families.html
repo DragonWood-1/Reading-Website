@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Families | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .family-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      justify-content: center;
+    }
+    .family-tab {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      transition: all 0.2s;
+      color: var(--text);
+    }
+    .family-tab.active {
+      background: linear-gradient(135deg, #8E44AD, #9B59B6);
+      color: white;
+      border-color: transparent;
+    }
+    .family-tab:hover:not(.active) { border-color: #8E44AD; color: #8E44AD; }
+
+    .family-display {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 24px;
+    }
+    .family-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .family-pattern-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #8E44AD, #9B59B6);
+      color: white;
+      border-radius: 16px;
+      padding: 12px 32px;
+      font-size: 2.5rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .family-desc { color: var(--text-light); font-size: 0.95rem; }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .family-word-btn {
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 3px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .family-word-btn:hover {
+      border-color: #8E44AD;
+      background: #F5E9FF;
+      transform: scale(1.05);
+    }
+    .family-word-btn.revealed {
+      background: #F5E9FF;
+      border-color: #8E44AD;
+      animation: pop 0.3s ease;
+    }
+    .family-word-btn .onset { color: #2980B9; }
+    .family-word-btn .rime  { color: #8E44AD; }
+    .family-word-btn.hidden-word {
+      background: var(--border);
+      border-color: var(--border);
+      color: transparent;
+      user-select: none;
+    }
+    .family-word-btn.hidden-word:hover {
+      background: #EEF1FF;
+      color: var(--text);
+    }
+
+    .reveal-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .builder-section {
+      background: #F0F4FF;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      text-align: center;
+    }
+    .builder-section h4 { margin-bottom: 16px; }
+    .onsets-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .onset-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      border: 3px solid var(--seedlings-light);
+      background: white;
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--seedlings-dark);
+    }
+    .onset-btn:hover { background: var(--seedlings); color: white; border-color: var(--seedlings); transform: scale(1.08); }
+    .onset-btn.selected { background: var(--seedlings); color: white; border-color: var(--seedlings-dark); }
+    .builder-result {
+      font-size: 3rem;
+      font-weight: 900;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .builder-onset { color: #2980B9; }
+    .builder-rime  { color: #8E44AD; }
+
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .family-stat {
+      background: white;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>👨‍👩‍👧 Word Families</h2>
+    <p>Tap each word to hear it — discover rhyming patterns!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">📚 <span id="wordsDiscovered">0</span> words heard</span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="family-selector" id="familySelector"></div>
+
+  <div class="stats-row">
+    <div class="family-stat">🎵 Family: <span id="currentPattern">-at</span></div>
+    <div class="family-stat">📝 <span id="revealedCount">0</span>/<span id="totalCount">0</span> revealed</div>
+  </div>
+
+  <div class="family-display">
+    <div class="family-header">
+      <div class="family-pattern-badge" id="patternBadge" onclick="speakPattern()">-at</div>
+      <div class="family-desc" id="familyDesc">Words that rhyme with "at"! Click each word to hear it.</div>
+    </div>
+    <div class="words-grid" id="wordsGrid"></div>
+  </div>
+
+  <div class="reveal-controls">
+    <button class="btn" style="background:#EEF1FF;color:#667EEA" onclick="revealNext()">👁️ Reveal Next</button>
+    <button class="btn" style="background:#EEF1FF;color:#667EEA" onclick="revealAll()">📋 Reveal All</button>
+    <button class="btn" style="background:#EEF1FF;color:#667EEA" onclick="speakAll()">🔊 Hear All</button>
+  </div>
+
+  <div class="builder-section">
+    <h4>🔨 Build Your Own Words!</h4>
+    <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:16px">Tap a letter below + the pattern = a new word!</p>
+    <div class="onsets-row" id="onsetsRow"></div>
+    <div class="builder-result" id="builderResult">
+      <span style="color:var(--text-light);font-size:1.2rem">← Pick a letter</span>
+    </div>
+    <button class="btn btn-primary" style="margin-top:12px" id="hearBuiltBtn" onclick="hearBuiltWord()" disabled>🔊 Hear It!</button>
+  </div>
+
+  <div style="margin-top:28px;background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)">
+    <h4 style="margin-bottom:16px">📊 All Families Progress</h4>
+    <div id="allFamiliesProgress"></div>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'word-families';
+  let currentFamilyIdx = 0;
+  let revealed = {};
+  let wordsDiscovered = 0;
+  let selectedOnset = null;
+  const COMMON_ONSETS = ['b','c','d','f','g','h','j','l','m','p','r','s','t','w'];
+
+  function init() {
+    buildSelector();
+    loadFamily(0);
+    buildAllFamiliesProgress();
+  }
+
+  function buildSelector() {
+    const sel = document.getElementById('familySelector');
+    sel.innerHTML = '';
+    GameData.wordFamilies.forEach((f, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'family-tab' + (i === 0 ? ' active' : '');
+      btn.textContent = f.pattern;
+      btn.addEventListener('click', () => loadFamily(i, btn));
+      sel.appendChild(btn);
+    });
+  }
+
+  function loadFamily(idx, btn) {
+    currentFamilyIdx = idx;
+    document.querySelectorAll('.family-tab').forEach(b => b.classList.remove('active'));
+    const tabs = document.querySelectorAll('.family-tab');
+    if (tabs[idx]) tabs[idx].classList.add('active');
+
+    const f = GameData.wordFamilies[idx];
+    if (!revealed[f.pattern]) revealed[f.pattern] = new Set();
+
+    document.getElementById('currentPattern').textContent = f.pattern;
+    document.getElementById('patternBadge').textContent = f.pattern;
+    document.getElementById('totalCount').textContent = f.words.length;
+    document.getElementById('familyDesc').textContent =
+      `Words that rhyme with "${f.words[0]}"! Tap each word to hear it.`;
+
+    buildWordsGrid(f);
+    buildOnsets(f.rime);
+    updateRevealCount(f);
+    document.getElementById('builderResult').innerHTML = `<span style="color:var(--text-light);font-size:1.2rem">← Pick a letter</span>`;
+    document.getElementById('hearBuiltBtn').disabled = true;
+    selectedOnset = null;
+    document.querySelectorAll('.onset-btn').forEach(b => b.classList.remove('selected'));
+
+    Speech.speak(`The ${f.pattern} family. ${f.words[0]}, ${f.words[1]}, ${f.words[2]}...`, { rate: 0.75 });
+  }
+
+  function buildWordsGrid(f) {
+    const grid = document.getElementById('wordsGrid');
+    grid.innerHTML = '';
+    f.words.forEach((word, i) => {
+      const btn = document.createElement('button');
+      const isRevealed = revealed[f.pattern].has(word);
+
+      btn.className = 'family-word-btn' + (isRevealed ? ' revealed' : ' hidden-word');
+      if (isRevealed) {
+        const onset = word.replace(f.rime, '');
+        btn.innerHTML = `<span class="onset">${onset}</span><span class="rime">${f.rime}</span>`;
+      } else {
+        btn.textContent = '?';
+      }
+
+      btn.addEventListener('click', () => {
+        if (!revealed[f.pattern].has(word)) {
+          revealed[f.pattern].add(word);
+          wordsDiscovered++;
+          document.getElementById('wordsDiscovered').textContent = wordsDiscovered;
+          Progress.addExplored(GAME_ID, word);
+          btn.className = 'family-word-btn revealed animate-pop';
+          const onset = word.replace(f.rime, '');
+          btn.innerHTML = `<span class="onset">${onset}</span><span class="rime">${f.rime}</span>`;
+          updateRevealCount(f);
+          buildAllFamiliesProgress();
+        }
+        Speech.speakWord(word);
+      });
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function buildOnsets(rime) {
+    const row = document.getElementById('onsetsRow');
+    row.innerHTML = '';
+    COMMON_ONSETS.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'onset-btn';
+      btn.textContent = o;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.onset-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedOnset = o;
+        showBuiltWord(o, rime);
+      });
+      row.appendChild(btn);
+    });
+  }
+
+  function showBuiltWord(onset, rime) {
+    const word = onset + rime;
+    document.getElementById('builderResult').innerHTML =
+      `<span class="builder-onset">${onset}</span><span class="builder-rime">${rime}</span>`;
+    document.getElementById('hearBuiltBtn').disabled = false;
+    document.getElementById('hearBuiltBtn').onclick = () => Speech.speakWord(word);
+  }
+
+  function hearBuiltWord() {
+    if (!selectedOnset) return;
+    const f = GameData.wordFamilies[currentFamilyIdx];
+    Speech.speakWord(selectedOnset + f.rime);
+  }
+
+  function speakPattern() {
+    const f = GameData.wordFamilies[currentFamilyIdx];
+    Speech.speak(`The ${f.pattern} pattern. ${f.words.slice(0,5).join(', ')}`, { rate: 0.75 });
+  }
+
+  function revealNext() {
+    const f = GameData.wordFamilies[currentFamilyIdx];
+    const next = f.words.find(w => !revealed[f.pattern].has(w));
+    if (!next) { Speech.speak('All words revealed!'); return; }
+    revealed[f.pattern].add(next);
+    wordsDiscovered++;
+    document.getElementById('wordsDiscovered').textContent = wordsDiscovered;
+    Progress.addExplored(GAME_ID, next);
+    buildWordsGrid(f);
+    updateRevealCount(f);
+    Speech.speakWord(next);
+    buildAllFamiliesProgress();
+  }
+
+  function revealAll() {
+    const f = GameData.wordFamilies[currentFamilyIdx];
+    f.words.forEach(w => {
+      if (!revealed[f.pattern].has(w)) {
+        revealed[f.pattern].add(w);
+        wordsDiscovered++;
+        Progress.addExplored(GAME_ID, w);
+      }
+    });
+    document.getElementById('wordsDiscovered').textContent = wordsDiscovered;
+    buildWordsGrid(f);
+    updateRevealCount(f);
+    buildAllFamiliesProgress();
+  }
+
+  function speakAll() {
+    const f = GameData.wordFamilies[currentFamilyIdx];
+    const words = [...revealed[f.pattern]];
+    if (words.length === 0) { Speech.speak('Reveal some words first!'); return; }
+    Speech.speak(words.join(', '), { rate: 0.7 });
+  }
+
+  function updateRevealCount(f) {
+    document.getElementById('revealedCount').textContent = revealed[f.pattern].size;
+  }
+
+  function buildAllFamiliesProgress() {
+    const container = document.getElementById('allFamiliesProgress');
+    container.innerHTML = '';
+    GameData.wordFamilies.forEach(f => {
+      const count = revealed[f.pattern] ? revealed[f.pattern].size : 0;
+      const total = f.words.length;
+      const pct = total > 0 ? count / total * 100 : 0;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:0.88rem';
+      row.innerHTML = `
+        <span style="width:44px;font-weight:800;color:#8E44AD">${f.pattern}</span>
+        <div class="progress-bar" style="flex:1;height:8px">
+          <div class="progress-fill" style="width:${pct}%;background:linear-gradient(135deg,#8E44AD,#9B59B6)"></div>
+        </div>
+        <span style="width:48px;text-align:right;color:var(--text-light)">${count}/${total}</span>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  init();
+</script>
+</body>
+</html>

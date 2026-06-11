@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nursery Rhymes | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .rhyme-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .rhyme-list {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .rhyme-list-header {
+      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+      color: white;
+      padding: 16px 20px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .rhyme-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.15s;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .rhyme-item:hover { background: #FFF5F0; }
+    .rhyme-item.active { background: #FFF0ED; border-left: 4px solid #FF6B6B; }
+    .rhyme-item .ri-emoji { font-size: 1.4rem; }
+    .rhyme-item .ri-level {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: var(--bg);
+      color: var(--text-light);
+    }
+    .rhyme-display {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .rhyme-display-header {
+      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+      color: white;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .rhyme-cover-emoji { font-size: 4rem; }
+    .rhyme-display-header h2 { color: white; font-size: 1.6rem; }
+    .rhyme-display-header p { opacity: 0.9; font-size: 0.9rem; }
+    .rhyme-controls {
+      display: flex;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #FFF8F5;
+      border-bottom: 2px solid var(--border);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rhyme-body { padding: 32px; }
+    .rhyme-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+    .rhyme-line:hover { background: #FFF0ED; }
+    .rhyme-line.reading { background: #FFE0D8; border-left: 4px solid #FF6B6B; }
+    .rhyme-line-num {
+      background: #FF6B6B;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .rhyme-word {
+      display: inline;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 3px;
+      transition: all 0.15s;
+    }
+    .rhyme-word:hover { background: rgba(255,107,107,0.15); }
+    .rhyme-word.spoken { background: #FEF08A; }
+    .rhyme-full-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+    .rhyme-full-btn:hover { transform: scale(1.02); box-shadow: var(--shadow); }
+    .rhyme-progress {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: #FFF8F5;
+      border-top: 2px solid var(--border);
+    }
+    .heard-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.3s;
+    }
+    .heard-dot.heard { background: #FF6B6B; }
+    .speed-row { display: flex; align-items: center; gap: 8px; font-size:0.85rem; color:var(--text-light); }
+    .no-rhyme-msg {
+      text-align: center;
+      padding: 60px 40px;
+      color: var(--text-light);
+    }
+    .no-rhyme-msg .big { font-size: 4rem; margin-bottom: 16px; }
+    @media(max-width:700px) {
+      .rhyme-layout { grid-template-columns: 1fr; }
+      .rhyme-list { position: static; }
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>🎵 Nursery Rhymes</h2>
+    <p>Pick a rhyme, tap lines to hear them, then read along!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">🎵 <span id="heardCount">0</span>/15 heard</span>
+  </div>
+</div>
+
+<div class="game-zone">
+  <div class="rhyme-layout">
+
+    <div class="rhyme-list">
+      <div class="rhyme-list-header">🎵 Choose a Rhyme</div>
+      <div id="rhymeListItems"></div>
+    </div>
+
+    <div class="rhyme-display" id="rhymeDisplay">
+      <div class="no-rhyme-msg">
+        <div class="big">🎵</div>
+        <h3>Pick a nursery rhyme!</h3>
+        <p>Choose from the list on the left to start reading and listening.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'nursery-rhymes';
+  let currentRhyme = null;
+  let isAutoReading = false;
+  let readInterval = null;
+  let heardRhymes = new Set(Progress.getExplored(GAME_ID));
+  let readSpeed = 80;
+
+  function init() {
+    buildList();
+    updateHeardCount();
+  }
+
+  function buildList() {
+    const container = document.getElementById('rhymeListItems');
+    container.innerHTML = '';
+    GameData.nurseryRhymes.forEach((r, i) => {
+      const div = document.createElement('div');
+      div.className = 'rhyme-item' + (heardRhymes.has(r.id) ? '' : '');
+      div.innerHTML = `
+        <span class="ri-emoji">${r.emoji}</span>
+        <span>${r.title}</span>
+        <span class="ri-level">${r.level}</span>
+      `;
+      div.addEventListener('click', () => selectRhyme(i, div));
+      div.id = 'ri_' + i;
+      container.appendChild(div);
+    });
+  }
+
+  function selectRhyme(idx, el) {
+    stopAutoRead();
+    currentRhyme = GameData.nurseryRhymes[idx];
+    document.querySelectorAll('.rhyme-item').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+    renderRhyme();
+  }
+
+  function renderRhyme() {
+    const r = currentRhyme;
+    const levelColors = { sprouts:'#27AE60', seedlings:'#2980B9', readers:'#8E44AD' };
+    const color = levelColors[r.level] || '#FF6B6B';
+
+    document.getElementById('rhymeDisplay').innerHTML = `
+      <div class="rhyme-display-header" style="background:linear-gradient(135deg,${color},${color}CC)">
+        <div class="rhyme-cover-emoji">${r.emoji}</div>
+        <div>
+          <h2>${r.title}</h2>
+          <p>Click any line to hear it · Tap words to hear them one by one</p>
+        </div>
+      </div>
+      <div class="rhyme-controls">
+        <button class="btn" style="background:#FFF0ED;color:#C0392B;padding:10px 18px;font-size:0.9rem" id="autoReadBtn" onclick="toggleAutoRead()">▶ Read It To Me</button>
+        <div class="speed-row">🐢 Speed: <input type="range" id="speedSlider" min="40" max="130" value="80" style="width:70px;cursor:pointer"> 🐇</div>
+        <button class="btn" style="background:var(--bg);color:var(--text);padding:10px 18px;font-size:0.9rem" onclick="markHeard()">✅ Mark as Heard</button>
+      </div>
+      <div class="rhyme-body" id="rhymeBody"></div>
+      <button class="rhyme-full-btn" onclick="readFullRhyme()">${r.emoji} Read the whole rhyme aloud!</button>
+      <div class="rhyme-progress" id="rhymeProgress"></div>
+    `;
+
+    document.getElementById('speedSlider').addEventListener('input', e => { readSpeed = +e.target.value; });
+    buildLines(r);
+    buildProgress();
+  }
+
+  function buildLines(r) {
+    const body = document.getElementById('rhymeBody');
+    body.innerHTML = '';
+    r.lines.forEach((line, li) => {
+      const div = document.createElement('div');
+      div.className = 'rhyme-line';
+      div.id = 'rline_' + li;
+      const num = document.createElement('span');
+      num.className = 'rhyme-line-num';
+      num.textContent = li + 1;
+      div.appendChild(num);
+      const textSpan = document.createElement('span');
+      const words = line.split(' ');
+      words.forEach((w, wi) => {
+        const ws = document.createElement('span');
+        ws.className = 'rhyme-word';
+        ws.id = `rw_${li}_${wi}`;
+        ws.textContent = w + (wi < words.length - 1 ? ' ' : '');
+        ws.addEventListener('click', e => { e.stopPropagation(); speakRhymeWord(w.replace(/[^a-zA-Z']/g,''), `rw_${li}_${wi}`); });
+        textSpan.appendChild(ws);
+      });
+      div.appendChild(textSpan);
+      div.addEventListener('click', () => speakLine(line, li));
+      body.appendChild(div);
+    });
+  }
+
+  function buildProgress() {
+    const prog = document.getElementById('rhymeProgress');
+    if (!prog) return;
+    prog.innerHTML = GameData.nurseryRhymes.map((r,i) =>
+      `<div class="heard-dot ${heardRhymes.has(r.id) ? 'heard' : ''}" title="${r.title}"></div>`
+    ).join('');
+  }
+
+  function speakLine(line, idx) {
+    document.querySelectorAll('.rhyme-line').forEach(l => l.classList.remove('reading'));
+    const el = document.getElementById('rline_' + idx);
+    if (el) el.classList.add('reading');
+    Speech.speakSentence(line);
+    setTimeout(() => { if (el) el.classList.remove('reading'); }, line.length * 60);
+  }
+
+  let activeWord = null;
+  function speakRhymeWord(word, id) {
+    if (activeWord) {
+      const prev = document.getElementById(activeWord);
+      if (prev) prev.classList.remove('spoken');
+    }
+    const el = document.getElementById(id);
+    if (el) el.classList.add('spoken');
+    activeWord = id;
+    Speech.speakWord(word, { onend: () => {
+      const e = document.getElementById(id);
+      if (e) e.classList.remove('spoken');
+    }});
+  }
+
+  function readFullRhyme() {
+    if (!currentRhyme) return;
+    Speech.speakSentence(currentRhyme.lines.join('. '));
+    markHeard();
+  }
+
+  function markHeard() {
+    if (!currentRhyme || heardRhymes.has(currentRhyme.id)) return;
+    heardRhymes.add(currentRhyme.id);
+    Progress.addExplored(GAME_ID, currentRhyme.id);
+    updateHeardCount();
+    buildProgress();
+  }
+
+  function updateHeardCount() {
+    document.getElementById('heardCount').textContent = heardRhymes.size;
+  }
+
+  function toggleAutoRead() {
+    if (isAutoReading) { stopAutoRead(); return; }
+    startAutoRead();
+  }
+
+  function startAutoRead() {
+    if (!currentRhyme) return;
+    isAutoReading = true;
+    const btn = document.getElementById('autoReadBtn');
+    if (btn) { btn.textContent = '⏹ Stop'; btn.style.background = '#FADBD8'; btn.style.color = '#C0392B'; }
+
+    let lineIdx = 0;
+    function readNext() {
+      if (!isAutoReading || lineIdx >= currentRhyme.lines.length) {
+        stopAutoRead();
+        markHeard();
+        return;
+      }
+      speakLine(currentRhyme.lines[lineIdx], lineIdx);
+      lineIdx++;
+      const delay = Math.round(60000 / readSpeed) * 5;
+      readInterval = setTimeout(readNext, delay);
+    }
+    readNext();
+  }
+
+  function stopAutoRead() {
+    isAutoReading = false;
+    clearTimeout(readInterval);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    document.querySelectorAll('.rhyme-line').forEach(l => l.classList.remove('reading'));
+    const btn = document.getElementById('autoReadBtn');
+    if (btn) { btn.textContent = '▶ Read It To Me'; btn.style.background = '#FFF0ED'; btn.style.color = '#C0392B'; }
+  }
+
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spell It Out | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .spell-picture { font-size: 6rem; text-align: center; margin-bottom: 10px; cursor: pointer; transition: transform 0.15s; display: block; }
+    .spell-picture:hover { transform: scale(1.05); }
+    .spell-card { background: white; border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 32px; text-align: center; margin-bottom: 20px; }
+    .spell-prompt { color: var(--text-light); font-size: 0.95rem; margin: 8px 0 20px; }
+    .letter-slots { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0; }
+    .letter-slot {
+      width: 64px; height: 64px; border-radius: 14px;
+      border: 3px solid var(--border); background: var(--bg);
+      font-size: 1.8rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .letter-slot.filled { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; animation: pop 0.3s ease; }
+    .letter-slot.correct-slot { background: linear-gradient(135deg,#27AE60,#2ECC71); border-color: transparent; color: white; }
+    .letter-slot.wrong-slot { background: linear-gradient(135deg,#E74C3C,#C0392B); border-color: transparent; color: white; animation: shake 0.4s; }
+    .keyboard { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0; }
+    .key-btn {
+      aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--border);
+      background: white; font-size: 1.2rem; font-weight: 900; cursor: pointer;
+      transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+    }
+    .key-btn:hover { border-color: #667EEA; background: #EEF1FF; transform: scale(1.08); }
+    .key-btn.used { background: var(--border); color: var(--text-light); cursor: not-allowed; opacity: 0.5; }
+    .key-btn.hint-key { border-color: #F39C12; background: #FEF9E7; color: #CA8A04; animation: pulse 1s infinite; }
+    .delete-btn { grid-column: span 2; aspect-ratio: auto; padding: 12px; font-size: 1rem; font-weight: 800; border-radius: 12px; border: 2px solid var(--border); background: #FADBD8; color: #C0392B; cursor: pointer; transition: all 0.2s; }
+    .delete-btn:hover { background: #E74C3C; color: white; }
+    .diff-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .diff-pill { padding: 8px 18px; border-radius: 50px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 0.85rem; font-weight: 700; transition: all 0.2s; }
+    .diff-pill.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+    .score-row { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .sc-box { background: white; border-radius: var(--radius-sm); padding: 12px 20px; box-shadow: var(--shadow); text-align: center; }
+    .sc-num { font-size: 1.8rem; font-weight: 900; color: #667EEA; }
+    .sc-lbl { font-size: 0.75rem; color: var(--text-light); }
+    @media(max-width:480px) { .keyboard { grid-template-columns: repeat(5,1fr); } .letter-slot { width:52px;height:52px;font-size:1.5rem; } }
+  </style>
+</head>
+<body class="game-page">
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area"><h2>🔡 Spell It Out</h2><p>Hear the word, tap the letters to spell it!</p></div>
+  <div class="game-score-area"><span class="score-badge">✅ <span id="score">0</span> spelled</span></div>
+</div>
+<div class="game-zone">
+  <div class="diff-pills">
+    <button class="diff-pill active" onclick="setDiff(this,'easy')">🌱 Easy (3 letters)</button>
+    <button class="diff-pill" onclick="setDiff(this,'medium')">📖 Medium (4 letters)</button>
+    <button class="diff-pill" onclick="setDiff(this,'hard')">🏆 Hard (5+ letters)</button>
+  </div>
+  <div class="score-row">
+    <div class="sc-box"><div class="sc-num" id="sc_correct">0</div><div class="sc-lbl">Correct</div></div>
+    <div class="sc-box"><div class="sc-num" id="sc_streak" style="color:#F39C12">0</div><div class="sc-lbl">Streak 🔥</div></div>
+    <div class="sc-box"><div class="sc-num" id="sc_total">0</div><div class="sc-lbl">Total</div></div>
+  </div>
+  <div class="spell-card" id="spellCard">
+    <span class="spell-picture" id="spellEmoji" onclick="speakWord()">🐱</span>
+    <div class="spell-prompt">Spell the word you see and hear! Tap the letters below.</div>
+    <div class="letter-slots" id="letterSlots"></div>
+    <div class="feedback" id="feedback"></div>
+  </div>
+  <div class="keyboard" id="keyboard"></div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+    <button class="btn" style="background:#EEF1FF;color:#667EEA" onclick="speakWord()">🔊 Hear Again</button>
+    <button class="btn" style="background:#FEF9E7;color:#CA8A04" onclick="showHint()">💡 Hint</button>
+    <button class="btn" style="background:var(--bg);color:var(--text)" onclick="nextWord()">→ Skip</button>
+  </div>
+</div>
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'spell-it';
+  const WORDS = {
+    easy:   GameData.cvcWords.map(w=>({word:w.word,emoji:w.emoji})),
+    medium: [
+      {word:'frog',emoji:'🐸'},{word:'ship',emoji:'⛵'},{word:'chip',emoji:'🍟'},
+      {word:'drum',emoji:'🥁'},{word:'flag',emoji:'🚩'},{word:'clam',emoji:'🐚'},
+      {word:'grab',emoji:'✊'},{word:'slip',emoji:'🫣'},{word:'snap',emoji:'👌'},
+      {word:'stop',emoji:'🛑'},{word:'swim',emoji:'🏊'},{word:'trip',emoji:'🧳'},
+      {word:'blue',emoji:'💙'},{word:'crow',emoji:'🐦‍⬛'},{word:'tree',emoji:'🌳'},
+      {word:'flab',emoji:'💪'},{word:'crab',emoji:'🦀'},{word:'sled',emoji:'🛷'},
+      {word:'chat',emoji:'💬'},{word:'shop',emoji:'🛍️'}
+    ],
+    hard: [
+      {word:'shell',emoji:'🐚'},{word:'shark',emoji:'🦈'},{word:'queen',emoji:'👑'},
+      {word:'brush',emoji:'🖌️'},{word:'frost',emoji:'❄️'},{word:'clown',emoji:'🤡'},
+      {word:'plant',emoji:'🌱'},{word:'storm',emoji:'⛈️'},{word:'beach',emoji:'🏖️'},
+      {word:'bread',emoji:'🍞'},{word:'sleep',emoji:'😴'},{word:'train',emoji:'🚂'},
+      {word:'chair',emoji:'🪑'},{word:'flame',emoji:'🔥'},{word:'prize',emoji:'🏆'},
+      {word:'grape',emoji:'🍇'},{word:'skate',emoji:'⛸️'},{word:'crown',emoji:'👑'},
+      {word:'three',emoji:'3️⃣'},{word:'black',emoji:'⬛'}
+    ]
+  };
+  let diff = 'easy', wordList = [], wIdx = 0, typed = [], score = 0, streak = 0, total = 0, answered = false;
+  function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
+  function setDiff(btn,d){ document.querySelectorAll('.diff-pill').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); diff=d; startGame(); }
+  function startGame(){ wordList=shuffle(WORDS[diff]); wIdx=0; score=0; streak=0; total=0; updateScores(); showWord(); }
+  function showWord(){
+    answered=false; typed=[];
+    document.getElementById('feedback').className='feedback';
+    const w=wordList[wIdx%wordList.length];
+    document.getElementById('spellEmoji').textContent=w.emoji;
+    buildSlots(w.word);
+    buildKeyboard(w.word);
+    setTimeout(()=>Speech.speakWord(w.word),300);
+  }
+  function buildSlots(word){
+    const c=document.getElementById('letterSlots'); c.innerHTML='';
+    for(let i=0;i<word.length;i++){
+      const s=document.createElement('div'); s.className='letter-slot'; s.id='slot'+i; c.appendChild(s);
+    }
+  }
+  function buildKeyboard(word){
+    const kb=document.getElementById('keyboard'); kb.innerHTML='';
+    const letters='abcdefghijklmnopqrstuvwxyz'.split('');
+    letters.forEach(l=>{
+      const btn=document.createElement('button'); btn.className='key-btn'; btn.textContent=l;
+      btn.id='key_'+l; btn.addEventListener('click',()=>tapKey(l)); kb.appendChild(btn);
+    });
+    const del=document.createElement('button'); del.className='delete-btn'; del.textContent='⌫ Delete';
+    del.addEventListener('click',deleteKey); kb.appendChild(del);
+  }
+  function tapKey(letter){
+    if(answered) return;
+    const w=wordList[wIdx%wordList.length];
+    if(typed.length>=w.word.length) return;
+    typed.push(letter);
+    const slot=document.getElementById('slot'+(typed.length-1));
+    if(slot){ slot.textContent=letter; slot.classList.add('filled'); }
+    const key=document.getElementById('key_'+letter);
+    if(key) key.classList.add('used');
+    Speech.speakLetter(letter);
+    if(typed.length===w.word.length) checkSpelling();
+  }
+  function deleteKey(){
+    if(typed.length===0||answered) return;
+    const last=typed.pop();
+    const slot=document.getElementById('slot'+typed.length);
+    if(slot){ slot.textContent=''; slot.className='letter-slot'; }
+    const key=document.getElementById('key_'+last);
+    if(key) key.classList.remove('used');
+  }
+  function checkSpelling(){
+    answered=true;
+    const w=wordList[wIdx%wordList.length];
+    const attempt=typed.join('');
+    const correct=attempt===w.word;
+    total++;
+    for(let i=0;i<w.word.length;i++){
+      const slot=document.getElementById('slot'+i);
+      if(slot){ slot.classList.remove('filled'); slot.classList.add(typed[i]===w.word[i]?'correct-slot':'wrong-slot'); }
+    }
+    const fb=document.getElementById('feedback');
+    if(correct){
+      score++; streak++;
+      fb.className='feedback correct'; fb.textContent=`✅ "${w.word}" — perfect spelling!`;
+      Speech.speakWord(w.word);
+    } else {
+      streak=0;
+      fb.className='feedback incorrect'; fb.textContent=`❌ The word is "${w.word}"`;
+      Speech.speak('The correct spelling is '+w.word.split('').join(', '),{rate:0.7});
+    }
+    updateScores();
+    setTimeout(()=>{ wIdx++; showWord(); },1800);
+  }
+  function speakWord(){ Speech.speakWord(wordList[wIdx%wordList.length].word); }
+  function showHint(){
+    const w=wordList[wIdx%wordList.length];
+    const next=typed.length<w.word.length?w.word[typed.length]:null;
+    if(!next){Speech.speak('The whole word is '+w.word);return;}
+    const key=document.getElementById('key_'+next);
+    document.querySelectorAll('.key-btn').forEach(k=>k.classList.remove('hint-key'));
+    if(key) key.classList.add('hint-key');
+    Speech.speak('The next letter is '+next);
+  }
+  function nextWord(){ wIdx++; showWord(); }
+  function updateScores(){
+    document.getElementById('score').textContent=score;
+    document.getElementById('sc_correct').textContent=score;
+    document.getElementById('sc_streak').textContent=streak;
+    document.getElementById('sc_total').textContent=total;
+  }
+  startGame();
+</script>
+</body>
+</html>

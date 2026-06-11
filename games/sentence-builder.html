@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Builder | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .sentence-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .sentence-emoji {
+      font-size: 4rem;
+      text-align: center;
+      margin-bottom: 12px;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .sentence-emoji:hover { transform: scale(1.05); }
+    .sentence-prompt {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .answer-tray {
+      min-height: 70px;
+      background: #F0F4FF;
+      border-radius: 14px;
+      border: 3px dashed #9DA8FF;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .answer-tray:empty::after {
+      content: 'Tap words below to build the sentence!';
+      color: var(--text-light);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    .answer-tray.correct-tray { border-color: #27AE60; background: #D5F5E3; }
+    .answer-tray.wrong-tray  { border-color: #E74C3C; background: #FADBD8; }
+    .word-chip {
+      padding: 10px 16px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .word-chip.bank-chip {
+      background: white;
+      border: 2px solid #9DA8FF;
+      color: #4055DB;
+    }
+    .word-chip.bank-chip:hover { background: #EEF1FF; transform: scale(1.05); border-color: #667EEA; }
+    .word-chip.placed-chip {
+      background: linear-gradient(135deg, #667EEA, #764BA2);
+      color: white;
+      border: 2px solid transparent;
+    }
+    .word-chip.placed-chip:hover { transform: scale(0.96); opacity: 0.85; }
+    .word-chip.punct {
+      background: #FFF3CD;
+      border-color: #F59E0B;
+      color: #7B5E00;
+    }
+    .word-chip.placed-chip.punct { background: linear-gradient(135deg, #F59E0B, #F39C12); }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      background: #F8F9FF;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      min-height: 60px;
+    }
+    .word-bank-label { color: var(--text-light); font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
+    .action-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .sentence-counter {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .level-filter {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 20px; justify-content: center;
+    }
+    .lf-btn {
+      padding: 8px 18px; border-radius: 50px;
+      border: 2px solid var(--border);
+      background: white; cursor: pointer;
+      font-size: 0.85rem; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .lf-btn.active { background: linear-gradient(135deg,#667EEA,#764BA2); color: white; border-color: transparent; }
+    .correct-sentence-display {
+      background: #D5F5E3;
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1E8449;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body class="game-page">
+
+<div class="game-header">
+  <a href="../index.html" class="game-back-btn">← Home</a>
+  <div class="game-title-area">
+    <h2>✏️ Sentence Builder</h2>
+    <p>Tap words in the right order to build a sentence!</p>
+  </div>
+  <div class="game-score-area">
+    <span class="score-badge">✅ <span id="score">0</span> built</span>
+  </div>
+</div>
+
+<div class="game-zone">
+
+  <div class="level-filter">
+    <button class="lf-btn active" onclick="setLevel(this,'all')">All Levels</button>
+    <button class="lf-btn" onclick="setLevel(this,'sprouts')">🌱 Sprouts</button>
+    <button class="lf-btn" onclick="setLevel(this,'seedlings')">🌿 Seedlings</button>
+    <button class="lf-btn" onclick="setLevel(this,'readers')">📖 Readers</button>
+    <button class="lf-btn" onclick="setLevel(this,'champions')">🏆 Champions</button>
+  </div>
+
+  <div class="sentence-counter" id="sentCounter">Sentence 1 of 12</div>
+
+  <div id="gameArea">
+    <div class="sentence-card">
+      <span class="sentence-emoji" id="sentEmoji" onclick="readAnswer()">🐱🪑</span>
+      <div class="sentence-prompt">Tap the words in the correct order to build the sentence!</div>
+      <div class="word-bank-label">ANSWER AREA</div>
+      <div class="answer-tray" id="answerTray"></div>
+      <div id="correctDisplay"></div>
+      <div class="word-bank-label">WORD BANK — tap to add:</div>
+      <div class="word-bank" id="wordBank"></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="action-row">
+      <button class="btn" style="background:#FADBD8;color:#C0392B" onclick="clearAnswer()">🗑️ Clear</button>
+      <button class="btn btn-primary" onclick="checkAnswer()">✅ Check!</button>
+      <button class="btn" style="background:var(--bg);color:var(--text)" onclick="nextSentence()">→ Skip</button>
+      <button class="btn" style="background:#FEF9E7;color:#CA8A04" onclick="speakHint()">🔊 Hear Sentence</button>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:24px">
+    <h4 style="margin-bottom:12px">📊 Progress</h4>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <p style="text-align:center;font-size:0.85rem;color:var(--text-light);margin-top:8px" id="progressMsg">Tap words in order to build sentences!</p>
+  </div>
+
+</div>
+
+<script src="../js/speech.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/data.js"></script>
+<script>
+  const GAME_ID = 'sentence-builder';
+  let filteredSentences = [], sentIdx = 0, score = 0;
+  let placed = [], remaining = [];
+  let currentLevel = 'all';
+
+  function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+
+  function setLevel(btn, level) {
+    document.querySelectorAll('.lf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLevel = level;
+    startGame();
+  }
+
+  function startGame() {
+    filteredSentences = currentLevel === 'all'
+      ? [...GameData.sentences]
+      : GameData.sentences.filter(s => s.level === currentLevel);
+    filteredSentences = shuffle(filteredSentences);
+    sentIdx = 0; score = 0;
+    document.getElementById('score').textContent = 0;
+    showSentence();
+  }
+
+  function showSentence() {
+    if (sentIdx >= filteredSentences.length) { showComplete(); return; }
+    const s = filteredSentences[sentIdx];
+    placed = [];
+    remaining = shuffle([...s.words]);
+    document.getElementById('sentCounter').textContent = `Sentence ${sentIdx + 1} of ${filteredSentences.length}`;
+    document.getElementById('sentEmoji').textContent = s.emoji;
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('correctDisplay').innerHTML = '';
+    document.getElementById('progressBar').style.width = (sentIdx / filteredSentences.length * 100) + '%';
+    document.getElementById('progressMsg').textContent = `${sentIdx} completed!`;
+    renderTray();
+    renderBank();
+  }
+
+  function renderTray() {
+    const tray = document.getElementById('answerTray');
+    tray.className = 'answer-tray';
+    tray.innerHTML = '';
+    placed.forEach((w, i) => {
+      const chip = document.createElement('span');
+      const isPunct = /^[^a-zA-Z]$/.test(w);
+      chip.className = 'word-chip placed-chip' + (isPunct ? ' punct' : '');
+      chip.textContent = w;
+      chip.title = 'Click to remove';
+      chip.addEventListener('click', () => removeWord(i));
+      tray.appendChild(chip);
+    });
+  }
+
+  function renderBank() {
+    const bank = document.getElementById('wordBank');
+    bank.innerHTML = '';
+    remaining.forEach((w, i) => {
+      const chip = document.createElement('span');
+      const isPunct = /^[^a-zA-Z]$/.test(w);
+      chip.className = 'word-chip bank-chip' + (isPunct ? ' punct' : '');
+      chip.textContent = w;
+      chip.addEventListener('click', () => addWord(i));
+      bank.appendChild(chip);
+    });
+  }
+
+  function addWord(idx) {
+    placed.push(remaining[idx]);
+    remaining.splice(idx, 1);
+    renderTray();
+    renderBank();
+    document.getElementById('feedback').className = 'feedback';
+  }
+
+  function removeWord(idx) {
+    remaining.push(placed[idx]);
+    placed.splice(idx, 1);
+    renderTray();
+    renderBank();
+    document.getElementById('feedback').className = 'feedback';
+  }
+
+  function clearAnswer() {
+    const s = filteredSentences[sentIdx];
+    placed = [];
+    remaining = shuffle([...s.words]);
+    renderTray();
+    renderBank();
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('correctDisplay').innerHTML = '';
+  }
+
+  function checkAnswer() {
+    const s = filteredSentences[sentIdx];
+    if (placed.length === 0) { Speech.speak('Tap some words first!'); return; }
+    const built = placed.join(' ');
+    const correct = built === s.answer;
+
+    document.getElementById('answerTray').className = 'answer-tray ' + (correct ? 'correct-tray' : 'wrong-tray');
+    const fb = document.getElementById('feedback');
+
+    if (correct) {
+      fb.className = 'feedback correct';
+      fb.textContent = '✅ Perfect sentence!';
+      Speech.speakSentence(s.answer);
+      score++;
+      document.getElementById('score').textContent = score;
+      Progress.addExplored(GAME_ID, s.answer);
+      setTimeout(() => nextSentence(), 2000);
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.textContent = '❌ Not quite — try rearranging!';
+      document.getElementById('correctDisplay').innerHTML = `
+        <div class="correct-sentence-display">✅ Correct: ${s.answer}</div>
+      `;
+      Speech.speakSentence(s.answer);
+      setTimeout(() => { nextSentence(); }, 2800);
+    }
+  }
+
+  function speakHint() {
+    Speech.speakSentence(filteredSentences[sentIdx].answer);
+  }
+
+  function readAnswer() {
+    if (placed.length > 0) Speech.speakSentence(placed.join(' '));
+  }
+
+  function nextSentence() {
+    sentIdx++;
+    if (sentIdx >= filteredSentences.length) showComplete();
+    else showSentence();
+  }
+
+  function showComplete() {
+    document.getElementById('progressBar').style.width = '100%';
+    document.getElementById('progressMsg').textContent = '🎉 All sentences complete!';
+    document.getElementById('gameArea').innerHTML = `
+      <div class="result-screen">
+        <div class="result-emoji">🎉</div>
+        <h2>Sentence Master!</h2>
+        <div class="result-score">${score}/${filteredSentences.length}</div>
+        <div class="stars mt-8">${'⭐'.repeat(Progress.starsForScore(score,filteredSentences.length))}${'☆'.repeat(3-Progress.starsForScore(score,filteredSentences.length))}</div>
+        <div class="result-msg">You built ${score} sentences correctly!</div>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startGame()">🔄 Play Again</button>
+          <a href="../index.html" class="btn" style="background:var(--bg);color:var(--text)">🏠 Home</a>
+        </div>
+      </div>
+    `;
+    Speech.speak(`Amazing! You built ${score} sentences!`, { pitch: 1.2 });
+    Progress.saveGame(GAME_ID, { score, stars: Progress.starsForScore(score, filteredSentences.length) });
+  }
+
+  startGame();
+</script>
+</body>
+</html>

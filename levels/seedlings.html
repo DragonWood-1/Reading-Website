@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seedlings — Ages 4–6 | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .level-hero { background: linear-gradient(135deg, #2980B9, #3498DB, #5DADE2); color: white; padding: 70px 20px 90px; text-align: center; }
+    .level-hero .badge { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 50px; display: inline-block; padding: 6px 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
+    .games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .level-game-card { background: white; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: all 0.2s; display: block; }
+    .level-game-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .lg-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 28px; }
+    .skill-pill { background: white; border-radius: var(--radius-sm); padding: 18px; box-shadow: var(--shadow); text-align: center; }
+    .skill-pill .sp-icon { font-size: 2rem; margin-bottom: 8px; }
+    .skill-pill h5 { font-size: 0.95rem; }
+    .skill-pill p { font-size: 0.82rem; color: var(--text-light); margin-top: 4px; }
+    .cvc-demo { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 28px 0; }
+    .cvc-tile { width: 70px; height: 70px; border-radius: 14px; background: var(--seedlings-light); color: var(--seedlings-dark); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 900; cursor: pointer; transition: all 0.2s; border: 3px solid var(--seedlings); }
+    .cvc-tile:hover { background: var(--seedlings); color: white; transform: scale(1.08); }
+    .cvc-plus { font-size: 1.5rem; font-weight: 900; color: var(--text-light); }
+    .cvc-word { font-size: 2.5rem; font-weight: 900; color: var(--seedlings-dark); }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">📚 PhonicsWorld</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="level-hero">
+  <span class="badge">🌿 LEVEL 2 · AGES 4–6</span>
+  <div style="font-size:5rem;margin:16px 0;animation:float 3s ease-in-out infinite;display:inline-block">🌿</div>
+  <h1>Growing Seedlings!</h1>
+  <p style="font-size:1.2rem;opacity:0.9;max-width:500px;margin:16px auto">You know your letters — now let's learn what sounds they make! Time to blend your first words.</p>
+  <a href="../games/word-blender.html" class="btn btn-white btn-large" style="margin-top:28px">🔗 Try Word Blender!</a>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What You'll Learn</h2>
+      <p>Seedlings master the building blocks of reading</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-pill">
+        <div class="sp-icon">🔊</div>
+        <h5>Letter Sounds</h5>
+        <p>Every letter says something! A says "ah", B says "buh"...</p>
+      </div>
+      <div class="skill-pill">
+        <div class="sp-icon">🔗</div>
+        <h5>CVC Blending</h5>
+        <p>c + a + t = CAT! We put sounds together to make words.</p>
+      </div>
+      <div class="skill-pill">
+        <div class="sp-icon">👀</div>
+        <h5>Sight Words</h5>
+        <p>Some words we just have to know by heart: the, and, I, is...</p>
+      </div>
+      <div class="skill-pill">
+        <div class="sp-icon">🎵</div>
+        <h5>Phonics Patterns</h5>
+        <p>Short vowel sounds: a (apple), e (egg), i (itch), o (on), u (up).</p>
+      </div>
+    </div>
+
+    <div style="background:white;border-radius:var(--radius);padding:32px;margin-top:32px;box-shadow:var(--shadow)">
+      <h3 style="text-align:center;margin-bottom:8px">Try Blending!</h3>
+      <p style="text-align:center;color:var(--text-light);margin-bottom:20px">Tap each tile to hear the sound, then tap the word!</p>
+      <div class="cvc-demo" id="cvcDemo">
+        <div class="cvc-tile" data-sound="kuh">c</div>
+        <div class="cvc-plus">+</div>
+        <div class="cvc-tile vowel" data-sound="ah" style="background:#FFF3CD;color:#CA8A04;border-color:#F59E0B;">a</div>
+        <div class="cvc-plus">+</div>
+        <div class="cvc-tile" data-sound="tuh">t</div>
+        <div class="cvc-plus">=</div>
+        <div class="cvc-word" id="cvcResult" style="cursor:pointer" onclick="Speech.speakWord('cat')">cat 🐱</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎮 Your Games</h2>
+      <p>Three games perfectly matched for Seedlings!</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="games-row">
+      <a href="../games/sound-match.html" class="level-game-card">
+        <div class="lg-icon">🔊</div>
+        <h3>Sound Match</h3>
+        <p style="color:var(--text-light);margin-top:8px">Look at pictures and find the starting letter. Builds phoneme awareness!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/word-blender.html" class="level-game-card">
+        <div class="lg-icon">🔗</div>
+        <h3>Word Blender</h3>
+        <p style="color:var(--text-light);margin-top:8px">Tap letter tiles and blend them into real words — just like Hooked on Phonics!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/sight-word-flash.html" class="level-game-card">
+        <div class="lg-icon">👀</div>
+        <h3>Sight Word Flash</h3>
+        <p style="color:var(--text-light);margin-top:8px">Flash cards for the 40 most common words. Rate yourself and keep practicing!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>📚 PhonicsWorld · <a href="../index.html">Home</a></p>
+</footer>
+
+<script src="../js/speech.js"></script>
+<script>
+  document.querySelectorAll('.cvc-tile').forEach(t => {
+    t.addEventListener('click', () => Speech.speak(t.dataset.sound, { rate: 0.6, pitch: 1.2 }));
+  });
+</script>
+</body>
+</html>

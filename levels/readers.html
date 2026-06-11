@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readers — Ages 7–9 | PhonicsWorld</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .level-hero { background: linear-gradient(135deg, #8E44AD, #9B59B6, #AF7AC5); color: white; padding: 70px 20px 90px; text-align: center; }
+    .level-hero .badge { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); border-radius: 50px; display: inline-block; padding: 6px 20px; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 20px; }
+    .games-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; }
+    .level-game-card { background: white; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: all 0.2s; display: block; }
+    .level-game-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .lg-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .phonics-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .phonics-table th { background: var(--readers-light); color: var(--readers-dark); padding: 12px 16px; text-align: left; font-size: 0.9rem; }
+    .phonics-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .phonics-table tr:hover td { background: #F9F0FF; }
+    .phonics-table .pattern { font-weight: 900; color: var(--readers); font-size: 1.1rem; }
+    .phonics-table .example { color: #2980B9; font-weight: 700; }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">📚 PhonicsWorld</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Home</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="level-hero">
+  <span class="badge">📖 LEVEL 3 · AGES 7–9</span>
+  <div style="font-size:5rem;margin:16px 0;animation:float 3s ease-in-out infinite;display:inline-block">📖</div>
+  <h1>You're a Reader!</h1>
+  <p style="font-size:1.2rem;opacity:0.9;max-width:500px;margin:16px auto">Blends, digraphs, word families, and real stories — you're on your way to fluency!</p>
+  <a href="../games/story-reader.html" class="btn btn-white btn-large" style="margin-top:28px">📖 Read a Story!</a>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Phonics Patterns You'll Master</h2>
+      <p>Readers tackle the bigger patterns that unlock thousands of words</p>
+      <div class="section-divider"></div>
+    </div>
+    <div style="background:white;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);overflow-x:auto">
+      <table class="phonics-table">
+        <tr>
+          <th>Pattern</th>
+          <th>Name</th>
+          <th>Example Words</th>
+        </tr>
+        <tr><td class="pattern">bl, br, cl, cr</td><td>Consonant Blends</td><td class="example">blue, brick, clap, crab</td></tr>
+        <tr><td class="pattern">dr, fl, fr, gl</td><td>Consonant Blends</td><td class="example">drum, flag, frog, glad</td></tr>
+        <tr><td class="pattern">gr, pl, pr, sl</td><td>Consonant Blends</td><td class="example">grab, play, pray, slip</td></tr>
+        <tr><td class="pattern">sm, sn, sp, st, sw, tr</td><td>Consonant Blends</td><td class="example">smell, snap, spin, stop, swim, trip</td></tr>
+        <tr><td class="pattern">ch</td><td>Digraph</td><td class="example">chat, chin, much, beach</td></tr>
+        <tr><td class="pattern">sh</td><td>Digraph</td><td class="example">ship, fish, shell, wish</td></tr>
+        <tr><td class="pattern">th</td><td>Digraph</td><td class="example">this, that, think, bath</td></tr>
+        <tr><td class="pattern">wh, ph</td><td>Digraph</td><td class="example">when, white, phone, graph</td></tr>
+        <tr><td class="pattern">-at, -an, -in, -og</td><td>Word Families</td><td class="example">cat/bat/hat, can/fan/ran, pin/win/fin</td></tr>
+        <tr><td class="pattern">-ake, -ike, -one</td><td>Word Families</td><td class="example">cake/lake/make, bike/hike, bone/cone</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>🎮 Your Games</h2>
+      <p>Four games to build fluency at the Readers level</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="games-row">
+      <a href="../games/phonics-drill.html" class="level-game-card">
+        <div class="lg-icon">⚡</div>
+        <h3>Phonics Drill</h3>
+        <p style="color:var(--text-light);margin-top:8px">Kumon-style rapid Q&A. Answer 10 questions as fast as you can and earn up to 3 stars!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/word-families.html" class="level-game-card">
+        <div class="lg-icon">👨‍👩‍👧</div>
+        <h3>Word Families</h3>
+        <p style="color:var(--text-light);margin-top:8px">Discover rhyming word groups! Tap each word to hear it and see how patterns unlock reading.</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/story-reader.html" class="level-game-card">
+        <div class="lg-icon">📖</div>
+        <h3>Story Reader</h3>
+        <p style="color:var(--text-light);margin-top:8px">Read illustrated stories with word-by-word read-aloud and comprehension questions!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+      <a href="../games/sight-word-flash.html" class="level-game-card">
+        <div class="lg-icon">👀</div>
+        <h3>Sight Word Flash</h3>
+        <p style="color:var(--text-light);margin-top:8px">Grade 1 & 2 sight words to master. Flash cards with self-rating keep you on track!</p>
+        <span class="btn btn-primary" style="margin-top:20px;display:inline-flex">Play Now →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>📚 PhonicsWorld · <a href="../index.html">Home</a></p>
+</footer>
+</body>
+</html>
